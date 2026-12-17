@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -652,16 +651,8 @@ style="margin-top:18px">
 <p>بانک: پاسارگاد</p>
 <p>
 شماره کارت:
-<span class="card-number" dir="ltr">7639136829165022</span>
+<span class="card-number" dir="ltr">5022291613687639</span>
 </p>
-
-<!-- دکمه جدید کپی شماره کارت -->
-<button class="btn btn-outline"
-style="margin-top:10px;width:100%"
-onclick="copyCardNumber()">
-کپی شماره کارت
-</button>
-
 <p>به نام: آدغ</p>
 </div>
 
@@ -716,7 +707,7 @@ let paymentConfirmed = false;
 let invoiceCopied = false;
 
 const rubikaUrl = "https://rubika.ir/Bbcfygcf";
-const cardNumber = "7639136829165022";
+const cardNumber = "5022291613687639";
 
 function toPersianNumber(value){
 return String(value).replace(
@@ -866,42 +857,6 @@ status.style.color = "#e9cd91";
 alert("کپی انجام نشد. دوباره تلاش کنید.");
 
 }
-}
-
-/* تابع جدید کپی شماره کارت */
-async function copyCardNumber(){
-
-try{
-
-if(navigator.clipboard && window.isSecureContext){
-
-await navigator.clipboard.writeText(cardNumber);
-
-}else{
-
-const area = document.createElement("textarea");
-area.value = cardNumber;
-area.style.position = "fixed";
-area.style.opacity = "0";
-
-document.body.appendChild(area);
-area.select();
-
-const success = document.execCommand("copy");
-area.remove();
-
-if(!success) throw new Error("Copy failed");
-
-}
-
-alert("شماره کارت با موفقیت کپی شد.");
-
-}catch(error){
-
-alert("کپی انجام نشد. لطفاً شماره کارت را دستی کپی کنید.");
-
-}
-
 }
 
 function openRubika(){
