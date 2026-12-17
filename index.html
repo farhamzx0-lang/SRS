@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -10,488 +9,348 @@
 <title>SRS | فروشگاه اختصاصی</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
 :root{
---bg:#080b15;
---navy:#10182b;
---gold:#d6b36a;
---light:#f4d99b;
---text:#f5f0e5;
---muted:#aaaeb9;
---border:rgba(214,179,106,.25);
+  --bg:#080b15;
+  --panel:#111827;
+  --panel2:#151e30;
+  --gold:#d7b46a;
+  --gold2:#f1d99b;
+  --text:#f5f2e9;
+  --muted:#a6adbd;
+  --border:rgba(215,180,106,.25);
+  --green:#35c98b;
 }
 
 *{
-box-sizing:border-box;
-margin:0;
-padding:0;
-scroll-behavior:smooth;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body{
-background-color:var(--bg);
-background-image:
-linear-gradient(rgba(8,11,21,.62),rgba(8,11,21,.82)),
-url("images/srs-background.png");
-background-size:cover;
-background-position:center center;
-background-repeat:no-repeat;
-background-attachment:fixed;
-color:var(--text);
-font-family:Tahoma,Arial,sans-serif;
-line-height:1.9;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(215,180,106,.12),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  min-height:100vh;
+  line-height:1.8;
+}
+
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.container{
+  width:min(950px,92%);
+  margin:auto;
 }
 
 header{
-position:sticky;
-top:0;
-z-index:10;
-padding:14px 7%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-background:rgba(8,11,21,.92);
-backdrop-filter:blur(16px);
-border-bottom:1px solid var(--border);
+  padding:24px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 }
 
 .logo{
-display:flex;
-align-items:center;
-gap:12px;
-color:var(--light);
-font-size:27px;
-font-weight:bold;
-letter-spacing:3px;
+  font-size:27px;
+  font-weight:800;
+  color:var(--gold2);
+  letter-spacing:3px;
 }
 
-.logo-symbol{
-width:42px;
-height:42px;
-border:1px solid var(--gold);
-border-radius:12px;
-display:grid;
-place-items:center;
-transform:rotate(45deg);
-font-size:23px;
-}
-
-.logo-symbol span{
-transform:rotate(-45deg);
-}
-
-nav{
-display:flex;
-gap:22px;
-flex-wrap:wrap;
-}
-
-nav a{
-color:#d9d4c8;
-text-decoration:none;
-font-size:13px;
-}
-
-nav a:hover{
-color:var(--light);
+.support-link{
+  color:var(--gold2);
+  text-decoration:none;
+  border:1px solid var(--border);
+  padding:7px 15px;
+  border-radius:12px;
+  font-size:13px;
 }
 
 .hero{
-min-height:470px;
-padding:100px 20px 70px;
-text-align:center;
-background:radial-gradient(
-ellipse at 50% 55%,
-rgba(170,119,48,.17),
-transparent 65%
-);
+  text-align:center;
+  padding:65px 10px 45px;
 }
 
-.hero-tag{
-color:var(--gold);
-font-size:12px;
-letter-spacing:3px;
+.hero-symbol{
+  color:var(--gold);
+  font-size:42px;
+  margin-bottom:8px;
 }
 
 .hero h1{
-font-size:clamp(28px,5vw,46px);
-margin:18px 0;
-}
-
-.hero h1 span{
-color:var(--light);
+  color:var(--gold2);
+  font-size:34px;
+  margin-bottom:12px;
 }
 
 .hero p{
-color:#e0d9ce;
-font-size:14px;
-margin-bottom:28px;
+  color:var(--muted);
+  font-size:14px;
 }
 
-.btn{
-display:inline-block;
-padding:11px 26px;
-border:0;
-border-radius:8px;
-background:linear-gradient(135deg,#e5c783,#b18a43);
-color:#17120a;
-font-weight:bold;
-text-decoration:none;
-font-family:inherit;
-font-size:14px;
-cursor:pointer;
-transition:.25s;
-}
-
-.btn:hover:not(:disabled){
-transform:translateY(-3px);
-box-shadow:0 0 24px rgba(214,179,106,.3);
-}
-
-.btn:disabled{
-opacity:.4;
-cursor:not-allowed;
-transform:none;
-box-shadow:none;
-}
-
-.btn-outline{
-background:transparent;
-color:var(--light);
-border:1px solid var(--gold);
-}
-
-.container{
-width:90%;
-max-width:1100px;
-margin:auto;
-padding:35px 0 70px;
+.decor{
+  width:180px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:22px auto;
 }
 
 .section-title{
-text-align:center;
-color:var(--light);
-font-size:25px;
-margin-bottom:8px;
+  text-align:center;
+  color:var(--gold2);
+  font-size:22px;
+  margin:15px 0 25px;
 }
 
-.section-subtitle{
-text-align:center;
-color:var(--muted);
-font-size:13px;
-margin-bottom:35px;
+.plans{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:45px;
 }
 
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-gap:22px;
+.plan{
+  background:linear-gradient(145deg,#151e30,#0e1422);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:23px 15px;
+  text-align:center;
+  transition:.25s;
 }
 
-.card{
-position:relative;
-background:linear-gradient(
-145deg,
-rgba(22,31,49,.94),
-rgba(10,15,27,.96)
-);
-border:1px solid var(--border);
-border-radius:15px;
-padding:30px 22px;
-text-align:center;
-transition:.3s;
+.plan:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold);
 }
 
-.card:before{
-content:"";
-position:absolute;
-top:0;
-right:20%;
-left:20%;
-height:2px;
-background:linear-gradient(
-90deg,
-transparent,
-var(--gold),
-transparent
-);
+.plan.selected{
+  border:1px solid var(--gold2);
+  box-shadow:0 0 22px rgba(215,180,106,.12);
 }
 
-.card:hover{
-transform:translateY(-6px);
-border-color:var(--gold);
+.plan h3{
+  color:var(--gold2);
+  font-size:23px;
 }
 
-.card-icon{
-font-size:35px;
-color:var(--gold);
-margin-bottom:10px;
-}
-
-.card h3{
-color:var(--light);
-font-size:18px;
-}
-
-.card p{
-color:var(--muted);
-font-size:13px;
-margin:9px 0;
+.plan .volume{
+  color:var(--muted);
+  font-size:13px;
+  margin:5px 0 15px;
 }
 
 .price{
-color:var(--light);
-font-size:23px;
-font-weight:bold;
-margin:15px 0;
+  font-size:20px;
+  font-weight:800;
+  color:var(--gold2);
+  margin-bottom:15px;
 }
 
 .price small{
-font-size:12px;
-color:var(--muted);
-}
-
-.info{
-margin-top:30px;
-padding:28px 20px;
-text-align:center;
-background:rgba(17,24,40,.88);
-border:1px solid var(--border);
-border-radius:15px;
-}
-
-.info h2{
-color:var(--light);
-margin-bottom:10px;
-}
-
-.info p{
-color:var(--muted);
-font-size:14px;
+  font-size:12px;
+  font-weight:400;
 }
 
 .features{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:15px;
-margin-top:30px;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:17px;
 }
 
-.feature{
-text-align:center;
-padding:20px 10px;
-border:1px solid rgba(214,179,106,.14);
-border-radius:12px;
-background:rgba(16,24,43,.78);
+.select-btn{
+  width:100%;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold2);
+  border-radius:10px;
+  padding:9px;
+  font-size:13px;
+  transition:.2s;
 }
 
-.feature strong{
-display:block;
-color:var(--light);
-margin-bottom:5px;
+.select-btn:hover,
+.plan.selected .select-btn{
+  background:var(--gold);
+  color:#111;
 }
 
-.feature p{
-font-size:12px;
-color:var(--muted);
+.info-box{
+  background:rgba(215,180,106,.06);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+  margin-bottom:35px;
+  text-align:center;
 }
 
-footer{
-border-top:1px solid var(--border);
-text-align:center;
-padding:30px 15px;
-color:#9297a4;
-font-size:12px;
-background:rgba(8,11,21,.85);
+.info-box h3{
+  color:var(--gold2);
+  margin-bottom:8px;
+  font-size:16px;
 }
 
-footer strong{
-color:var(--gold);
-font-size:19px;
-letter-spacing:3px;
-}
-
-/* فاکتور */
-
-.modal{
-display:none;
-position:fixed;
-inset:0;
-z-index:100;
-background:rgba(0,0,0,.86);
-padding:15px;
-overflow-y:auto;
-align-items:center;
-justify-content:center;
-}
-
-.modal.show{
-display:flex;
-}
-
-.invoice{
-width:100%;
-max-width:470px;
-margin:auto;
-background:#10182b;
-border:1px solid var(--gold);
-border-radius:16px;
-padding:24px;
-box-shadow:0 15px 60px #000;
-}
-
-.invoice h2{
-text-align:center;
-color:var(--light);
-margin-bottom:5px;
-}
-
-.invoice .subtitle{
-text-align:center;
-color:var(--muted);
-font-size:12px;
-margin-bottom:20px;
-}
-
-.invoice-line{
-display:flex;
-justify-content:space-between;
-gap:10px;
-padding:9px 0;
-border-bottom:1px solid var(--border);
-font-size:13px;
-}
-
-.invoice-line span:first-child{
-color:var(--muted);
-}
-
-.invoice-line strong{
-color:var(--text);
-text-align:left;
-overflow-wrap:anywhere;
-}
-
-.total{
-text-align:center;
-color:var(--light);
-font-size:23px;
-font-weight:bold;
-padding:18px 0;
+.info-box p{
+  color:var(--muted);
+  font-size:13px;
 }
 
 .payment{
-background:#080b15;
-border:1px solid var(--border);
-border-radius:10px;
-padding:15px;
-margin:12px 0;
+  background:linear-gradient(145deg,#151e30,#0d1422);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:23px;
+  margin-bottom:35px;
 }
 
-.payment h3{
-color:var(--light);
-font-size:15px;
-margin-bottom:10px;
+.payment h2{
+  text-align:center;
+  color:var(--gold2);
+  font-size:20px;
+  margin-bottom:18px;
 }
 
-.payment p{
-font-size:13px;
-color:var(--muted);
-margin:5px 0;
+.payment-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  padding:11px 0;
+  font-size:13px;
+}
+
+.payment-row span:first-child{
+  color:var(--muted);
+}
+
+.payment-row strong{
+  color:var(--text);
 }
 
 .card-number{
-direction:ltr;
-unicode-bidi:isolate;
-display:inline-block;
-font-family:Arial,sans-serif;
-letter-spacing:1px;
-color:var(--light);
-font-weight:bold;
+  direction:ltr;
+  unicode-bidi:isolate;
+  color:var(--gold2);
+  font-size:18px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
-.card-copy{
-display:block;
-margin-top:12px;
-width:100%;
+.copy-card{
+  width:100%;
+  margin-top:15px;
+  background:transparent;
+  color:var(--gold2);
+  border:1px solid var(--gold);
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
 }
 
-.notice{
-font-size:12px;
-color:#e9cd91;
-background:rgba(214,179,106,.08);
-padding:12px;
-border-radius:8px;
-margin:14px 0;
+.steps{
+  background:#101827;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:23px;
+  margin-bottom:45px;
 }
 
-.actions{
-display:grid;
-gap:10px;
-margin-top:18px;
+.steps h2{
+  color:var(--gold2);
+  text-align:center;
+  font-size:20px;
+  margin-bottom:20px;
 }
 
-.actions button{
-width:100%;
-text-align:center;
+.step{
+  margin-bottom:13px;
 }
 
-.copy-status{
-text-align:center;
-font-size:12px;
-color:var(--muted);
-margin-top:8px;
+.step button{
+  width:100%;
+  padding:13px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:#182337;
+  color:var(--text);
+  font-size:14px;
+  text-align:center;
 }
 
-.step-number{
-display:inline-grid;
-place-items:center;
-width:24px;
-height:24px;
-border-radius:50%;
-background:rgba(8,11,21,.2);
-margin-left:5px;
-font-size:12px;
+.step button:disabled{
+  opacity:.35;
+  cursor:not-allowed;
 }
 
-.close{
-display:block;
-text-align:center;
-color:var(--muted);
-background:none;
-border:0;
-margin:15px auto 0;
-font-family:inherit;
-cursor:pointer;
+.step button.done{
+  border-color:var(--green);
+  color:var(--green);
+}
+
+.step-note{
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+  margin-top:5px;
+}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:25px 10px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer strong{
+  color:var(--gold2);
+}
+
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  opacity:0;
+  background:#1b2b26;
+  color:#b8f5d9;
+  padding:11px 20px;
+  border-radius:12px;
+  font-size:13px;
+  transition:.3s;
+  z-index:1000;
+}
+
+.toast.show{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
 }
 
 @media(max-width:650px){
-header{
-flex-direction:column;
-gap:12px;
-padding:12px 5%;
-}
-
-nav{
-justify-content:center;
-gap:16px;
-}
-
-.hero{
-padding:75px 15px 55px;
-min-height:390px;
-}
-
-.hero h1{
-font-size:27px;
-}
-
-.container{
-width:92%;
-}
-
-body{
-background-attachment:scroll;
-}
+  .plans{
+    grid-template-columns:1fr;
+  }
+  .hero{
+    padding-top:45px;
+  }
+  .hero h1{
+    font-size:27px;
+  }
+  .payment-row{
+    flex-wrap:wrap;
+  }
+  .card-number{
+    font-size:16px;
+  }
 }
 </style>
 </head>
@@ -499,447 +358,293 @@ background-attachment:scroll;
 <body>
 
 <header>
-<div class="logo">
-<div class="logo-symbol"><span>𐎠</span></div>
-SRS
-</div>
-
-<nav>
-<a href="#home">خانه</a>
-<a href="#plans">پلن‌ها</a>
-<a href="#order">سفارش</a>
-<a href="#support">پشتیبانی</a>
-</nav>
+  <div class="container nav">
+    <div class="logo">SRS</div>
+    <a class="support-link"
+       href="https://rubika.ir/Bbcfygcf"
+       target="_blank">
+       پشتیبانی
+    </a>
+  </div>
 </header>
 
-<section class="hero" id="home">
-<div class="hero-tag">SRS • PREMIUM STORE</div>
-<h1>به دنیای <span>SRS</span> خوش آمدید</h1>
-<p>تجربه‌ای متفاوت، ساده و مطمئن در انتخاب اشتراک</p>
-<a href="#plans" class="btn">مشاهده پلن‌ها</a>
-</section>
+<main class="container">
 
-<div class="container">
+  <section class="hero">
+    <div class="hero-symbol">𓂀</div>
+    <h1>فروشگاه اختصاصی SRS</h1>
+    <div class="decor"></div>
+    <p>خرید سرویس با حجم دلخواه</p>
+    <p>سرویس‌ها با زمان نامحدود و اتصال تانل‌شده ارائه می‌شوند.</p>
+  </section>
 
-<section id="plans">
-<h2 class="section-title">پلن‌های اشتراک</h2>
-<p class="section-subtitle">
-تمام پلن‌ها با زمان نامحدود و تانل‌شده
-</p>
+  <h2 class="section-title">انتخاب پلن موردنظر</h2>
 
-<div class="cards">
+  <section class="plans">
 
-<div class="card">
-<div class="card-icon">◇</div>
-<h3>پلن ۵ گیگابایت</h3>
-<p>اشتراک با حجم ۵ گیگابایت</p>
-<div class="price">۴۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(5,40000)">
-خرید این پلن
-</button>
-</div>
+    <article class="plan" id="plan5">
+      <h3>۵ گیگابایت</h3>
+      <div class="volume">حجم سرویس</div>
+      <div class="price">۴۰,۰۰۰ <small>تومان</small></div>
+      <div class="features">
+        زمان استفاده: نامحدود<br>
+        اتصال: تانل‌شده
+      </div>
+      <button class="select-btn" onclick="selectPlan(5)">
+        انتخاب پلن
+      </button>
+    </article>
 
-<div class="card">
-<div class="card-icon">✧</div>
-<h3>پلن ۱۰ گیگابایت</h3>
-<p>اشتراک با حجم ۱۰ گیگابایت</p>
-<div class="price">۸۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(10,80000)">
-خرید این پلن
-</button>
-</div>
+    <article class="plan" id="plan10">
+      <h3>۱۰ گیگابایت</h3>
+      <div class="volume">حجم سرویس</div>
+      <div class="price">۸۰,۰۰۰ <small>تومان</small></div>
+      <div class="features">
+        زمان استفاده: نامحدود<br>
+        اتصال: تانل‌شده
+      </div>
+      <button class="select-btn" onclick="selectPlan(10)">
+        انتخاب پلن
+      </button>
+    </article>
 
-<div class="card">
-<div class="card-icon">♛</div>
-<h3>پلن ۲۰ گیگابایت</h3>
-<p>اشتراک با حجم ۲۰ گیگابایت</p>
-<div class="price">۱۶۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(20,160000)">
-خرید این پلن
-</button>
-</div>
+    <article class="plan" id="plan20">
+      <h3>۲۰ گیگابایت</h3>
+      <div class="volume">حجم سرویس</div>
+      <div class="price">۱۶۰,۰۰۰ <small>تومان</small></div>
+      <div class="features">
+        زمان استفاده: نامحدود<br>
+        اتصال: تانل‌شده
+      </div>
+      <button class="select-btn" onclick="selectPlan(20)">
+        انتخاب پلن
+      </button>
+    </article>
 
-</div>
-</section>
+  </section>
 
-<section class="features">
-<div class="feature">
-<strong>✦ زمان نامحدود</strong>
-<p>بدون محدودیت زمانی اشتراک</p>
-</div>
+  <section class="info-box">
+    <h3>راهنمای خرید</h3>
+    <p>
+      ابتدا یکی از پلن‌ها را انتخاب کنید. سپس مبلغ را به شماره کارت زیر
+      واریز کرده و مراحل ثبت سفارش را انجام دهید.
+    </p>
+  </section>
 
-<div class="feature">
-<strong>◇ پشتیبانی</strong>
-<p>پاسخگویی از طریق روبیکا</p>
-</div>
+  <section class="payment">
+    <h2>اطلاعات پرداخت</h2>
 
-<div class="feature">
-<strong>✧ سفارش آسان</strong>
-<p>فاکتور اختصاصی برای هر سفارش</p>
-</div>
-</section>
+    <div class="payment-row">
+      <span>بانک</span>
+      <strong>پاسارگاد</strong>
+    </div>
 
-<section class="info" id="order">
-<h2>نحوه ثبت سفارش</h2>
-<p>
-پلن موردنظر را انتخاب کنید، مبلغ را پرداخت کنید،
-گزینه پرداخت کردم را بزنید، سپس فاکتور را کپی کرده
-و وارد پشتیبانی روبیکا شوید. تصویر رسید را نیز ارسال کنید.
-</p>
-</section>
+    <div class="payment-row">
+      <span>صاحب حساب</span>
+      <strong>آدغ</strong>
+    </div>
 
-<section class="info" id="support">
-<h2>پشتیبانی SRS</h2>
-<p>
-برای پیگیری سفارش و دریافت راهنمایی با پشتیبانی ارتباط بگیرید.
-</p>
+    <div class="payment-row">
+      <span>شماره کارت</span>
+      <strong class="card-number" id="displayCardNumber">
+        7639 1368 2916 5022
+      </strong>
+    </div>
 
-<a href="https://rubika.ir/Bbcfygcf"
-target="_blank"
-rel="noopener"
-class="btn"
-style="margin-top:18px">
-ورود به پشتیبانی روبیکا
-</a>
-</section>
+    <button class="copy-card" onclick="copyCardNumber()">
+      کپی شماره کارت
+    </button>
+  </section>
 
-</div>
+  <section class="steps">
+    <h2>مراحل نهایی ثبت سفارش</h2>
+
+    <div class="step">
+      <button id="paidBtn" onclick="confirmPayment()" disabled>
+        ۱. پرداخت کردم
+      </button>
+      <div class="step-note">
+        پس از واریز مبلغ، این گزینه را انتخاب کنید.
+      </div>
+    </div>
+
+    <div class="step">
+      <button id="invoiceBtn" onclick="copyInvoice()" disabled>
+        ۲. کپی کامل فاکتور
+      </button>
+      <div class="step-note">
+        فاکتور سفارش برای ارسال به پشتیبانی کپی می‌شود.
+      </div>
+    </div>
+
+    <div class="step">
+      <button id="rubikaBtn" onclick="openRubika()" disabled>
+        ۳. ورود به روبیکا
+      </button>
+      <div class="step-note">
+        پس از کپی فاکتور، برای ارسال سفارش وارد روبیکا شوید.
+      </div>
+    </div>
+
+  </section>
+
+</main>
 
 <footer>
-<strong>SRS</strong>
-<p>SRS PREMIUM STORE</p>
-<p>تمامی حقوق محفوظ است © 2026</p>
+  <strong>SRS</strong>
+  <p>فروشگاه اختصاصی SRS</p>
+  <p>تمام حقوق محفوظ است.</p>
 </footer>
 
-<div class="modal" id="invoiceModal">
-<div class="invoice">
-
-<h2>SRS | فاکتور خرید</h2>
-<div class="subtitle">فاکتور اختصاصی سفارش شما</div>
-
-<div class="invoice-line">
-<span>کد سفارش</span>
-<strong id="orderCode"></strong>
-</div>
-
-<div class="invoice-line">
-<span>تاریخ ثبت</span>
-<strong id="orderDate"></strong>
-</div>
-
-<div class="invoice-line">
-<span>نام فروشگاه</span>
-<strong>SRS</strong>
-</div>
-
-<div class="invoice-line">
-<span>پلن انتخابی</span>
-<strong id="planName"></strong>
-</div>
-
-<div class="invoice-line">
-<span>حجم اشتراک</span>
-<strong id="planVolume"></strong>
-</div>
-
-<div class="invoice-line">
-<span>مدت اعتبار</span>
-<strong>نامحدود زمانی</strong>
-</div>
-
-<div class="invoice-line">
-<span>نوع سرویس</span>
-<strong>تانل‌شده</strong>
-</div>
-
-<div class="total" id="totalPrice"></div>
-
-<div class="payment">
-<h3>اطلاعات پرداخت</h3>
-<p>بانک: پاسارگاد</p>
-
-<p>
-شماره کارت:
-<span class="card-number" dir="ltr" id="displayCardNumber">7639 1368 2916 5022</span>
-</p>
-
-<button class="btn btn-outline card-copy"
-onclick="copyCardNumber()">
-کپی شماره کارت
-</button>
-
-<p>به نام: آدغ</p>
-</div>
-
-<div class="invoice-line">
-<span>وضعیت سفارش</span>
-<strong id="paymentStatus">در انتظار تأیید پرداخت</strong>
-</div>
-
-<div class="notice">
-پس از پرداخت، سه مرحله زیر را به ترتیب انجام دهید:
-<br>۱. پرداخت کردم
-<br>۲. کپی متن کامل فاکتور
-<br>۳. ورود به روبیکا و ارسال فاکتور و رسید
-</div>
-
-<div class="actions">
-
-<button class="btn" id="paidBtn" onclick="confirmPayment()">
-<span class="step-number">۱</span>
-پرداخت کردم
-</button>
-
-<button class="btn btn-outline" id="copyBtn"
-onclick="copyInvoice()" disabled>
-<span class="step-number">۲</span>
-کپی متن کامل فاکتور
-</button>
-
-<button class="btn btn-outline" id="rubikaBtn"
-onclick="openRubika()" disabled>
-<span class="step-number">۳</span>
-ورود به روبیکا
-</button>
-
-</div>
-
-<div class="copy-status" id="copyStatus">
-ابتدا پرداخت را انجام دهید و گزینه پرداخت کردم را بزنید.
-</div>
-
-<button class="close" onclick="closeInvoice()">
-بستن فاکتور
-</button>
-
-</div>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
-
-let currentInvoice = "";
-let paymentConfirmed = false;
-let invoiceCopied = false;
-
-const rubikaUrl = "https://rubika.ir/Bbcfygcf";
 const cardNumber = "7639136829165022";
+const supportLink = "https://rubika.ir/Bbcfygcf";
 
-function toPersianNumber(value){
-return String(value).replace(
-/\d/g,
-d => "۰۱۲۳۴۵۶۷۸۹"[d]
-);
+let selectedVolume = 0;
+let selectedPrice = 0;
+let paymentConfirmed = false;
+let invoiceText = "";
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2400);
+}
+
+function selectPlan(volume){
+  const prices = {
+    5: 40000,
+    10: 80000,
+    20: 160000
+  };
+
+  selectedVolume = volume;
+  selectedPrice = prices[volume];
+
+  document.querySelectorAll(".plan").forEach(plan => {
+    plan.classList.remove("selected");
+  });
+
+  document.getElementById("plan" + volume)
+    .classList.add("selected");
+
+  document.getElementById("paidBtn").disabled = false;
+
+  document.getElementById("invoiceBtn").disabled = true;
+  document.getElementById("rubikaBtn").disabled = true;
+
+  paymentConfirmed = false;
+  invoiceText = "";
+
+  document.getElementById("paidBtn").classList.remove("done");
+  document.getElementById("invoiceBtn").classList.remove("done");
+  document.getElementById("rubikaBtn").classList.remove("done");
+
+  showToast("پلن " + volume + " گیگابایت انتخاب شد.");
+}
+
+async function copyText(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const success = document.execCommand("copy");
+      textarea.remove();
+
+      if(!success) throw new Error("Copy failed");
+    }
+    return true;
+  }catch(error){
+    showToast("کپی خودکار انجام نشد؛ لطفاً دستی کپی کنید.");
+    return false;
+  }
 }
 
 async function copyCardNumber(){
+  const success = await copyText(cardNumber);
 
-try{
-
-if(navigator.clipboard && window.isSecureContext){
-
-await navigator.clipboard.writeText(cardNumber);
-
-}else{
-
-const area = document.createElement("textarea");
-area.value = cardNumber;
-area.style.position = "fixed";
-area.style.opacity = "0";
-
-document.body.appendChild(area);
-area.focus();
-area.select();
-
-const success = document.execCommand("copy");
-area.remove();
-
-if(!success) throw new Error("Copy failed");
-
-}
-
-alert("شماره کارت با موفقیت کپی شد.");
-
-}catch(error){
-
-alert("کپی شماره کارت انجام نشد. لطفاً دوباره تلاش کنید.");
-
-}
-
-}
-
-function createInvoice(volume, price){
-
-const randomCode = "SRS-" +
-Math.random().toString(36).substring(2,7).toUpperCase();
-
-const date = new Date().toLocaleString("fa-IR");
-
-const formattedPrice = toPersianNumber(
-price.toLocaleString("en-US")
-);
-
-const formattedCard = cardNumber.replace(
-/(\d{4})(?=\d)/g,
-"$1 "
-);
-
-document.getElementById("orderCode").textContent = randomCode;
-document.getElementById("orderDate").textContent = date;
-
-document.getElementById("planName").textContent =
-"پلن " + toPersianNumber(volume) + " گیگابایت";
-
-document.getElementById("planVolume").textContent =
-toPersianNumber(volume) + " گیگابایت";
-
-document.getElementById("totalPrice").textContent =
-formattedPrice + " تومان";
-
-currentInvoice =
-"فاکتور خرید فروشگاه SRS\n" +
-"------------------------\n" +
-"کد سفارش: " + randomCode + "\n" +
-"تاریخ سفارش: " + date + "\n" +
-"نام فروشگاه: SRS\n" +
-"پلن انتخابی: " + volume + " گیگابایت\n" +
-"حجم اشتراک: " + volume + " گیگابایت\n" +
-"مدت اعتبار: نامحدود زمانی\n" +
-"نوع سرویس: تانل‌شده\n" +
-"مبلغ قابل پرداخت: " + price.toLocaleString("en-US") + " تومان\n" +
-"بانک: پاسارگاد\n" +
-"شماره کارت: " + formattedCard + "\n" +
-"نام صاحب کارت: آدغ\n" +
-"وضعیت: در انتظار تأیید پرداخت\n" +
-"------------------------\n" +
-"تصویر رسید پرداخت باید همراه این پیام ارسال شود.";
-
-paymentConfirmed = false;
-invoiceCopied = false;
-
-document.getElementById("paidBtn").disabled = false;
-document.getElementById("copyBtn").disabled = true;
-document.getElementById("rubikaBtn").disabled = true;
-document.getElementById("paymentStatus").textContent =
-"در انتظار تأیید پرداخت";
-
-const status = document.getElementById("copyStatus");
-status.textContent =
-"ابتدا پرداخت را انجام دهید و گزینه پرداخت کردم را بزنید.";
-status.style.color = "#aaaeb9";
-
-document.getElementById("invoiceModal").classList.add("show");
-document.body.style.overflow = "hidden";
+  if(success){
+    showToast("شماره کارت کپی شد.");
+  }
 }
 
 function confirmPayment(){
+  if(!selectedVolume){
+    showToast("ابتدا یک پلن انتخاب کنید.");
+    return;
+  }
 
-if(paymentConfirmed) return;
+  paymentConfirmed = true;
 
-paymentConfirmed = true;
+  const formattedCard = cardNumber.replace(
+    /(\d{4})(?=\d)/g,
+    "$1 "
+  );
 
-document.getElementById("paidBtn").disabled = true;
-document.getElementById("copyBtn").disabled = false;
-document.getElementById("paymentStatus").textContent =
-"پرداخت اعلام شده - در انتظار بررسی";
+  invoiceText =
+    "فاکتور خرید فروشگاه SRS\n" +
+    "--------------------------\n" +
+    "پلن انتخابی: " + selectedVolume + " گیگابایت\n" +
+    "مبلغ قابل پرداخت: " + selectedPrice.toLocaleString("en-US") + " تومان\n" +
+    "مدت استفاده: نامحدود\n" +
+    "نوع اتصال: تانل‌شده\n" +
+    "بانک: پاسارگاد\n" +
+    "صاحب کارت: آدغ\n" +
+    "شماره کارت: " + formattedCard + "\n" +
+    "--------------------------\n" +
+    "وضعیت پرداخت: پرداخت توسط خریدار اعلام شده است.\n" +
+    "لطفاً رسید پرداخت را بررسی کنید.\n" +
+    "فروشگاه SRS";
 
-const status = document.getElementById("copyStatus");
+  document.getElementById("paidBtn").classList.add("done");
+  document.getElementById("invoiceBtn").disabled = false;
 
-status.textContent =
-"✓ مرحله اول انجام شد. اکنون متن فاکتور را کپی کنید.";
-
-status.style.color = "#9de2a7";
+  showToast("مرحله اول انجام شد؛ فاکتور را کپی کنید.");
 }
 
 async function copyInvoice(){
+  if(!paymentConfirmed || !invoiceText){
+    showToast("ابتدا مرحله پرداخت را انجام دهید.");
+    return;
+  }
 
-if(!currentInvoice || !paymentConfirmed) return;
+  const success = await copyText(invoiceText);
 
-const copyBtn = document.getElementById("copyBtn");
-const status = document.getElementById("copyStatus");
+  if(success){
+    document.getElementById("invoiceBtn").classList.add("done");
+    document.getElementById("rubikaBtn").disabled = false;
 
-copyBtn.disabled = true;
-
-let success = false;
-
-try{
-
-if(navigator.clipboard && window.isSecureContext){
-
-await navigator.clipboard.writeText(currentInvoice);
-success = true;
-
-}else{
-
-const area = document.createElement("textarea");
-area.value = currentInvoice;
-area.style.position = "fixed";
-area.style.opacity = "0";
-
-document.body.appendChild(area);
-area.focus();
-area.select();
-
-success = document.execCommand("copy");
-area.remove();
-
-}
-
-}catch(error){
-success = false;
-}
-
-if(success){
-
-invoiceCopied = true;
-
-document.getElementById("rubikaBtn").disabled = false;
-
-status.textContent =
-"✓ فاکتور کپی شد. اکنون می‌توانید وارد روبیکا شوید.";
-
-status.style.color = "#9de2a7";
-
-alert("فاکتور با موفقیت کپی شد.");
-
-}else{
-
-copyBtn.disabled = false;
-
-status.textContent =
-"کپی انجام نشد. لطفاً دوباره تلاش کنید.";
-
-status.style.color = "#e9cd91";
-
-alert("کپی انجام نشد. دوباره تلاش کنید.");
-
-}
+    showToast("فاکتور کامل کپی شد.");
+  }
 }
 
 function openRubika(){
+  if(!paymentConfirmed){
+    showToast("ابتدا مراحل قبلی را انجام دهید.");
+    return;
+  }
 
-if(!invoiceCopied){
-alert("ابتدا فاکتور را کپی کنید.");
-return;
+  if(!document.getElementById("invoiceBtn").classList.contains("done")){
+    showToast("ابتدا فاکتور را کپی کنید.");
+    return;
+  }
+
+  document.getElementById("rubikaBtn").classList.add("done");
+  window.open(supportLink, "_blank");
 }
-
-window.open(rubikaUrl,"_blank","noopener");
-}
-
-function closeInvoice(){
-
-document.getElementById("invoiceModal").classList.remove("show");
-document.body.style.overflow = "";
-}
-
-document.getElementById("invoiceModal").addEventListener(
-"click",
-function(e){
-if(e.target === this){
-closeInvoice();
-}
-}
-);
-
 </script>
 
 </body>
