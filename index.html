@@ -1,112 +1,233 @@
 
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SRS | فروشگاه کانفیگ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRS | فروشگاه</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#0b1020;
- color:white;
- font-family:Tahoma,sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-header{
- padding:22px;
- background:#111a30;
- display:flex;
- justify-content:space-between;
- align-items:center;
+
+body {
+  background: #080a0f;
+  color: #fff;
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.8;
 }
-.logo{color:#42d9c5;font-size:25px;font-weight:bold}
-.hero{text-align:center;padding:55px 20px}
-.hero h1{font-size:30px}
-.hero p{color:#aab5ca;line-height:2}
-.container{max-width:900px;margin:auto;padding:15px}
-.products{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:18px;
+
+header {
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #202633;
 }
-.card{
- background:#151f35;
- border:1px solid #263550;
- padding:23px;
- border-radius:16px;
- text-align:center;
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #2585ff;
 }
-.card h2{color:#42d9c5}
-.price{font-size:25px;margin:20px}
-button{
- background:#42d9c5;
- border:0;
- padding:13px 25px;
- border-radius:9px;
- font-size:16px;
- cursor:pointer;
+
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  margin-right: 20px;
+  font-size: 14px;
 }
-a{color:inherit;text-decoration:none}
-footer{
- text-align:center;
- padding:35px;
- color:#8995aa;
+
+.hero {
+  text-align: center;
+  padding: 85px 20px;
+}
+
+.hero h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #2585ff;
+}
+
+.hero p {
+  color: #a5adba;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  background: #1677ff;
+  color: white;
+  padding: 11px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #075bc9;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 0 65px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 23px;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #111722;
+  border: 1px solid #273244;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+}
+
+.card h3 {
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #a5adba;
+  font-size: 14px;
+}
+
+.card .btn {
+  margin-top: 20px;
+}
+
+.info {
+  margin-top: 30px;
+  background: #111722;
+  border: 1px solid #273244;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+}
+
+.info p {
+  color: #a5adba;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+footer {
+  border-top: 1px solid #202633;
+  text-align: center;
+  padding: 25px 15px;
+  color: #8993a3;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  nav a {
+    margin-right: 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 65px 15px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">SRS</div>
- <div>فروشگاه اینترنتی</div>
+  <div class="logo">SRS</div>
+  <nav>
+    <a href="#plans">پلن‌ها</a>
+    <a href="#order">ثبت سفارش</a>
+    <a href="#support">پشتیبانی</a>
+  </nav>
 </header>
 
 <section class="hero">
- <h1>به فروشگاه SRS خوش آمدید</h1>
- <p>خرید اشتراک و کانفیگ با پلن‌های متنوع</p>
+  <h1>به فروشگاه <span>SRS</span> خوش آمدید</h1>
+  <p>خرید آسان و مطمئن اشتراک با پلن‌های متنوع</p>
+  <a href="#plans" class="btn">مشاهده پلن‌ها</a>
 </section>
 
 <div class="container">
- <h2 style="text-align:center">پلن‌های اشتراک</h2>
- <div class="products">
 
-  <div class="card">
-   <h2>پلن یک ماهه</h2>
-   <p>مدت اعتبار: ۳۰ روز</p>
-   <p>حجم: ۵۰ گیگابایت</p>
-   <div class="price">قیمت:  ... تومان</div>
-   <a href="https://t.me/YOUR_ID">
-    <button>ثبت سفارش</button>
-   </a>
-  </div>
+  <section id="plans">
+    <h2 class="section-title">پلن‌های اشتراک</h2>
 
-  <div class="card">
-   <h2>پلن سه ماهه</h2>
-   <p>مدت اعتبار: ۹۰ روز</p>
-   <p>حجم: ۱۵۰ گیگابایت</p>
-   <div class="price">قیمت: ... تومان</div>
-   <a href="https://t.me/YOUR_ID">
-    <button>ثبت سفارش</button>
-   </a>
-  </div>
+    <div class="cards">
 
-  <div class="card">
-   <h2>پلن ویژه</h2>
-   <p>مدت اعتبار: ۱۸۰ روز</p>
-   <p>حجم: ۳۰۰ گیگابایت</p>
-   <div class="price">قیمت: ... تومان</div>
-   <a href="https://t.me/YOUR_ID">
-    <button>ثبت سفارش</button>
-   </a>
-  </div>
+      <div class="card">
+        <h3>پلن اشتراک اول</h3>
+        <p>جزئیات این پلن به‌زودی اعلام می‌شود.</p>
+        <a href="#order" class="btn">ثبت سفارش</a>
+      </div>
 
- </div>
+      <div class="card">
+        <h3>پلن اشتراک دوم</h3>
+        <p>جزئیات این پلن به‌زودی اعلام می‌شود.</p>
+        <a href="#order" class="btn">ثبت سفارش</a>
+      </div>
+
+      <div class="card">
+        <h3>پلن اشتراک ویژه</h3>
+        <p>جزئیات این پلن به‌زودی اعلام می‌شود.</p>
+        <a href="#order" class="btn">ثبت سفارش</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="info" id="order">
+    <h2>ثبت سفارش</h2>
+    <p>
+      پرداخت سفارش‌ها از طریق کارت‌به‌کارت انجام می‌شود.
+      اطلاعات سفارش و پرداخت به‌زودی در این بخش قرار می‌گیرد.
+    </p>
+  </section>
+
+  <section class="info" id="support">
+    <h2>پشتیبانی</h2>
+    <p>
+      برای دریافت راهنمایی و پشتیبانی از طریق تلگرام با ما ارتباط بگیرید.
+    </p>
+    <a href="https://t.me/YOUR_ID" class="btn">
+      ارتباط با پشتیبانی
+    </a>
+  </section>
+
 </div>
 
 <footer>
- SRS VPN STORE
- <p>برای پشتیبانی با ما در تلگرام ارتباط بگیرید.</p>
+  SRS VPN STORE
+  <br>
+  تمامی حقوق محفوظ است © 2026
 </footer>
 
 </body>
