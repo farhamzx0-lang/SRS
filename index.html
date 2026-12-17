@@ -19,141 +19,454 @@
 --muted:#aaaeb9;
 --border:rgba(214,179,106,.25);
 }
-*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-body{
-background:var(--bg);color:var(--text);
-font-family:Tahoma,Arial,sans-serif;line-height:1.9;
-}
-body:before{
-content:"";position:fixed;inset:0;z-index:-1;
-background:radial-gradient(ellipse at 50% 15%,rgba(105,77,35,.22),transparent 55%),linear-gradient(180deg,#080b15,#10182a 60%,#080b15);
-}
-header{
-position:sticky;top:0;z-index:10;
-padding:14px 7%;display:flex;align-items:center;
-justify-content:space-between;background:rgba(8,11,21,.94);
-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);
-}
-.logo{display:flex;align-items:center;gap:12px;color:var(--light);font-size:27px;font-weight:bold;letter-spacing:3px}
-.logo-symbol{
-width:42px;height:42px;border:1px solid var(--gold);
-border-radius:12px;display:grid;place-items:center;
-transform:rotate(45deg);font-size:23px;
-}
-.logo-symbol span{transform:rotate(-45deg)}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:#d9d4c8;text-decoration:none;font-size:13px}
-nav a:hover{color:var(--light)}
-.hero{
-min-height:470px;padding:100px 20px 70px;text-align:center;
-background:radial-gradient(ellipse at 50% 55%,rgba(170,119,48,.20),transparent 65%);
-}
-.hero-tag{color:var(--gold);font-size:12px;letter-spacing:3px}
-.hero h1{font-size:clamp(28px,5vw,46px);margin:18px 0}
-.hero h1 span{color:var(--light)}
-.hero p{color:#c0bdba;font-size:14px;margin-bottom:28px}
-.btn{
-display:inline-block;padding:11px 26px;border:0;border-radius:8px;
-background:linear-gradient(135deg,#e5c783,#b18a43);
-color:#17120a;font-weight:bold;text-decoration:none;
-font-family:inherit;font-size:14px;cursor:pointer;transition:.25s;
-}
-.btn:hover{transform:translateY(-3px);box-shadow:0 0 24px rgba(214,179,106,.3)}
-.btn-outline{
-background:transparent;color:var(--light);
-border:1px solid var(--gold);
-}
-.container{width:90%;max-width:1100px;margin:auto;padding:35px 0 70px}
-.section-title{text-align:center;color:var(--light);font-size:25px;margin-bottom:8px}
-.section-subtitle{text-align:center;color:var(--muted);font-size:13px;margin-bottom:35px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{
-position:relative;background:linear-gradient(145deg,rgba(22,31,49,.94),rgba(10,15,27,.96));
-border:1px solid var(--border);border-radius:15px;padding:30px 22px;
-text-align:center;transition:.3s;
-}
-.card:before{
-content:"";position:absolute;top:0;right:20%;left:20%;
-height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
-}
-.card:hover{transform:translateY(-6px);border-color:var(--gold)}
-.card-icon{font-size:35px;color:var(--gold);margin-bottom:10px}
-.card h3{color:var(--light);font-size:18px}
-.card p{color:var(--muted);font-size:13px;margin:9px 0}
-.price{color:var(--light);font-size:23px;font-weight:bold;margin:15px 0}
-.price small{font-size:12px;color:var(--muted)}
-.info{
-margin-top:30px;padding:28px 20px;text-align:center;
-background:rgba(17,24,40,.82);border:1px solid var(--border);
-border-radius:15px;
-}
-.info h2{color:var(--light);margin-bottom:10px}
-.info p{color:var(--muted);font-size:14px}
-.features{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:15px;margin-top:30px;
-}
-.feature{
-text-align:center;padding:20px 10px;border:1px solid rgba(214,179,106,.14);
-border-radius:12px;background:rgba(16,24,43,.55);
-}
-.feature strong{display:block;color:var(--light);margin-bottom:5px}
-.feature p{font-size:12px;color:var(--muted)}
-footer{
-border-top:1px solid var(--border);text-align:center;
-padding:30px 15px;color:#9297a4;font-size:12px;
-}
-footer strong{color:var(--gold);font-size:19px;letter-spacing:3px}
 
-/* فاکتور */
-.modal{
-display:none;position:fixed;inset:0;z-index:100;
-background:rgba(0,0,0,.82);padding:15px;
-overflow-y:auto;align-items:center;justify-content:center;
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+scroll-behavior:smooth;
 }
-.modal.show{display:flex}
-.invoice{
-width:100%;max-width:470px;margin:auto;
-background:#10182b;border:1px solid var(--gold);
-border-radius:16px;padding:24px;
-box-shadow:0 15px 60px #000;
+
+body{
+background-color:var(--bg);
+background-image:
+linear-gradient(rgba(8,11,21,.62),rgba(8,11,21,.82)),
+url("images/srs-background.png");
+background-size:cover;
+background-position:center center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+color:var(--text);
+font-family:Tahoma,Arial,sans-serif;
+line-height:1.9;
 }
-.invoice h2{text-align:center;color:var(--light);margin-bottom:5px}
-.invoice .subtitle{text-align:center;color:var(--muted);font-size:12px;margin-bottom:20px}
-.invoice-line{
-display:flex;justify-content:space-between;gap:10px;
-padding:9px 0;border-bottom:1px solid var(--border);
+
+header{
+position:sticky;
+top:0;
+z-index:10;
+padding:14px 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:rgba(8,11,21,.92);
+backdrop-filter:blur(16px);
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+color:var(--light);
+font-size:27px;
+font-weight:bold;
+letter-spacing:3px;
+}
+
+.logo-symbol{
+width:42px;
+height:42px;
+border:1px solid var(--gold);
+border-radius:12px;
+display:grid;
+place-items:center;
+transform:rotate(45deg);
+font-size:23px;
+}
+
+.logo-symbol span{
+transform:rotate(-45deg);
+}
+
+nav{
+display:flex;
+gap:22px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:#d9d4c8;
+text-decoration:none;
 font-size:13px;
 }
-.invoice-line span:first-child{color:var(--muted)}
-.invoice-line strong{color:var(--text);text-align:left;overflow-wrap:anywhere}
+
+nav a:hover{
+color:var(--light);
+}
+
+.hero{
+min-height:470px;
+padding:100px 20px 70px;
+text-align:center;
+background:radial-gradient(
+ellipse at 50% 55%,
+rgba(170,119,48,.17),
+transparent 65%
+);
+}
+
+.hero-tag{
+color:var(--gold);
+font-size:12px;
+letter-spacing:3px;
+}
+
+.hero h1{
+font-size:clamp(28px,5vw,46px);
+margin:18px 0;
+}
+
+.hero h1 span{
+color:var(--light);
+}
+
+.hero p{
+color:#e0d9ce;
+font-size:14px;
+margin-bottom:28px;
+}
+
+.btn{
+display:inline-block;
+padding:11px 26px;
+border:0;
+border-radius:8px;
+background:linear-gradient(135deg,#e5c783,#b18a43);
+color:#17120a;
+font-weight:bold;
+text-decoration:none;
+font-family:inherit;
+font-size:14px;
+cursor:pointer;
+transition:.25s;
+}
+
+.btn:hover:not(:disabled){
+transform:translateY(-3px);
+box-shadow:0 0 24px rgba(214,179,106,.3);
+}
+
+.btn:disabled{
+opacity:.4;
+cursor:not-allowed;
+transform:none;
+box-shadow:none;
+}
+
+.btn-outline{
+background:transparent;
+color:var(--light);
+border:1px solid var(--gold);
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:auto;
+padding:35px 0 70px;
+}
+
+.section-title{
+text-align:center;
+color:var(--light);
+font-size:25px;
+margin-bottom:8px;
+}
+
+.section-subtitle{
+text-align:center;
+color:var(--muted);
+font-size:13px;
+margin-bottom:35px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:22px;
+}
+
+.card{
+position:relative;
+background:linear-gradient(
+145deg,
+rgba(22,31,49,.94),
+rgba(10,15,27,.96)
+);
+border:1px solid var(--border);
+border-radius:15px;
+padding:30px 22px;
+text-align:center;
+transition:.3s;
+}
+
+.card:before{
+content:"";
+position:absolute;
+top:0;
+right:20%;
+left:20%;
+height:2px;
+background:linear-gradient(
+90deg,
+transparent,
+var(--gold),
+transparent
+);
+}
+
+.card:hover{
+transform:translateY(-6px);
+border-color:var(--gold);
+}
+
+.card-icon{
+font-size:35px;
+color:var(--gold);
+margin-bottom:10px;
+}
+
+.card h3{
+color:var(--light);
+font-size:18px;
+}
+
+.card p{
+color:var(--muted);
+font-size:13px;
+margin:9px 0;
+}
+
+.price{
+color:var(--light);
+font-size:23px;
+font-weight:bold;
+margin:15px 0;
+}
+
+.price small{
+font-size:12px;
+color:var(--muted);
+}
+
+.info{
+margin-top:30px;
+padding:28px 20px;
+text-align:center;
+background:rgba(17,24,40,.88);
+border:1px solid var(--border);
+border-radius:15px;
+}
+
+.info h2{
+color:var(--light);
+margin-bottom:10px;
+}
+
+.info p{
+color:var(--muted);
+font-size:14px;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin-top:30px;
+}
+
+.feature{
+text-align:center;
+padding:20px 10px;
+border:1px solid rgba(214,179,106,.14);
+border-radius:12px;
+background:rgba(16,24,43,.78);
+}
+
+.feature strong{
+display:block;
+color:var(--light);
+margin-bottom:5px;
+}
+
+.feature p{
+font-size:12px;
+color:var(--muted);
+}
+
+footer{
+border-top:1px solid var(--border);
+text-align:center;
+padding:30px 15px;
+color:#9297a4;
+font-size:12px;
+background:rgba(8,11,21,.85);
+}
+
+footer strong{
+color:var(--gold);
+font-size:19px;
+letter-spacing:3px;
+}
+
+/* فاکتور */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:rgba(0,0,0,.86);
+padding:15px;
+overflow-y:auto;
+align-items:center;
+justify-content:center;
+}
+
+.modal.show{
+display:flex;
+}
+
+.invoice{
+width:100%;
+max-width:470px;
+margin:auto;
+background:#10182b;
+border:1px solid var(--gold);
+border-radius:16px;
+padding:24px;
+box-shadow:0 15px 60px #000;
+}
+
+.invoice h2{
+text-align:center;
+color:var(--light);
+margin-bottom:5px;
+}
+
+.invoice .subtitle{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+margin-bottom:20px;
+}
+
+.invoice-line{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:9px 0;
+border-bottom:1px solid var(--border);
+font-size:13px;
+}
+
+.invoice-line span:first-child{
+color:var(--muted);
+}
+
+.invoice-line strong{
+color:var(--text);
+text-align:left;
+overflow-wrap:anywhere;
+}
+
 .total{
-text-align:center;color:var(--light);font-size:23px;
-font-weight:bold;padding:18px 0;
+text-align:center;
+color:var(--light);
+font-size:23px;
+font-weight:bold;
+padding:18px 0;
 }
+
 .payment{
-background:#080b15;border:1px solid var(--border);
-border-radius:10px;padding:15px;margin:12px 0;
+background:#080b15;
+border:1px solid var(--border);
+border-radius:10px;
+padding:15px;
+margin:12px 0;
 }
-.payment h3{color:var(--light);font-size:15px;margin-bottom:10px}
-.payment p{font-size:13px;color:var(--muted);margin:5px 0}
+
+.payment h3{
+color:var(--light);
+font-size:15px;
+margin-bottom:10px;
+}
+
+.payment p{
+font-size:13px;
+color:var(--muted);
+margin:5px 0;
+}
+
 .notice{
-font-size:12px;color:#e9cd91;background:rgba(214,179,106,.08);
-padding:12px;border-radius:8px;margin:14px 0;
+font-size:12px;
+color:#e9cd91;
+background:rgba(214,179,106,.08);
+padding:12px;
+border-radius:8px;
+margin:14px 0;
 }
-.actions{display:grid;gap:10px;margin-top:18px}
-.actions button,.actions a{width:100%;text-align:center}
+
+.actions{
+display:grid;
+gap:10px;
+margin-top:18px;
+}
+
+.actions button{
+width:100%;
+text-align:center;
+}
+
+.copy-status{
+text-align:center;
+font-size:12px;
+color:var(--muted);
+margin-top:8px;
+}
+
 .close{
-display:block;text-align:center;color:var(--muted);
-background:none;border:0;margin:15px auto 0;
-font-family:inherit;cursor:pointer;
+display:block;
+text-align:center;
+color:var(--muted);
+background:none;
+border:0;
+margin:15px auto 0;
+font-family:inherit;
+cursor:pointer;
 }
+
 @media(max-width:650px){
-header{flex-direction:column;gap:12px;padding:12px 5%}
-nav{justify-content:center;gap:16px}
-.hero{padding:75px 15px 55px;min-height:390px}
-.hero h1{font-size:27px}
-.container{width:92%}
+
+header{
+flex-direction:column;
+gap:12px;
+padding:12px 5%;
+}
+
+nav{
+justify-content:center;
+gap:16px;
+}
+
+.hero{
+padding:75px 15px 55px;
+min-height:390px;
+}
+
+.hero h1{
+font-size:27px;
+}
+
+.container{
+width:92%;
+}
+
+body{
+background-attachment:scroll;
+}
+
 }
 </style>
 </head>
@@ -165,6 +478,7 @@ nav{justify-content:center;gap:16px}
 <div class="logo-symbol"><span>𐎠</span></div>
 SRS
 </div>
+
 <nav>
 <a href="#home">خانه</a>
 <a href="#plans">پلن‌ها</a>
@@ -175,16 +489,23 @@ SRS
 
 <section class="hero" id="home">
 <div class="hero-tag">SRS • PREMIUM STORE</div>
+
 <h1>به دنیای <span>SRS</span> خوش آمدید</h1>
+
 <p>تجربه‌ای متفاوت، ساده و مطمئن در انتخاب اشتراک</p>
+
 <a href="#plans" class="btn">مشاهده پلن‌ها</a>
 </section>
 
 <div class="container">
 
 <section id="plans">
+
 <h2 class="section-title">پلن‌های اشتراک</h2>
-<p class="section-subtitle">تمام پلن‌ها با زمان نامحدود و تانل‌شده</p>
+
+<p class="section-subtitle">
+تمام پلن‌ها با زمان نامحدود و تانل‌شده
+</p>
 
 <div class="cards">
 
@@ -193,7 +514,9 @@ SRS
 <h3>پلن ۵ گیگابایت</h3>
 <p>اشتراک با حجم ۵ گیگابایت</p>
 <div class="price">۴۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(5,40000)">خرید این پلن</button>
+<button class="btn" onclick="createInvoice(5,40000)">
+خرید این پلن
+</button>
 </div>
 
 <div class="card">
@@ -201,7 +524,9 @@ SRS
 <h3>پلن ۱۰ گیگابایت</h3>
 <p>اشتراک با حجم ۱۰ گیگابایت</p>
 <div class="price">۸۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(10,80000)">خرید این پلن</button>
+<button class="btn" onclick="createInvoice(10,80000)">
+خرید این پلن
+</button>
 </div>
 
 <div class="card">
@@ -209,39 +534,53 @@ SRS
 <h3>پلن ۲۰ گیگابایت</h3>
 <p>اشتراک با حجم ۲۰ گیگابایت</p>
 <div class="price">۱۶۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(20,160000)">خرید این پلن</button>
+<button class="btn" onclick="createInvoice(20,160000)">
+خرید این پلن
+</button>
 </div>
 
 </div>
 </section>
 
 <section class="features">
+
 <div class="feature">
 <strong>✦ زمان نامحدود</strong>
 <p>بدون محدودیت زمانی اشتراک</p>
 </div>
+
 <div class="feature">
 <strong>◇ پشتیبانی</strong>
 <p>پاسخگویی از طریق روبیکا</p>
 </div>
+
 <div class="feature">
 <strong>✧ سفارش آسان</strong>
 <p>فاکتور اختصاصی برای هر سفارش</p>
 </div>
+
 </section>
 
 <section class="info" id="order">
 <h2>نحوه ثبت سفارش</h2>
 <p>
-پلن موردنظر را انتخاب کنید، مبلغ را پرداخت کنید و
-فاکتور آماده را همراه تصویر رسید برای پشتیبانی روبیکا بفرستید.
+پلن موردنظر را انتخاب کنید، فاکتور را کپی کنید،
+سپس وارد پشتیبانی روبیکا شوید و پس از پرداخت،
+تصویر رسید را همراه فاکتور ارسال کنید.
 </p>
 </section>
 
 <section class="info" id="support">
 <h2>پشتیبانی SRS</h2>
-<p>برای پیگیری سفارش و دریافت راهنمایی با پشتیبانی ارتباط بگیرید.</p>
-<a href="https://rubika.ir/Bbcfygcf" target="_blank" rel="noopener" class="btn" style="margin-top:18px">
+<p>
+برای پیگیری سفارش و دریافت راهنمایی با پشتیبانی ارتباط بگیرید.
+</p>
+
+<a href="https://rubika.ir/Bbcfygcf"
+target="_blank"
+rel="noopener"
+class="btn"
+style="margin-top:18px">
 ورود به پشتیبانی روبیکا
 </a>
 </section>
@@ -255,10 +594,16 @@ SRS
 </footer>
 
 <!-- پنجره فاکتور -->
+
 <div class="modal" id="invoiceModal">
+
 <div class="invoice">
+
 <h2>SRS | فاکتور خرید</h2>
-<div class="subtitle">فاکتور اختصاصی سفارش شما</div>
+
+<div class="subtitle">
+فاکتور اختصاصی سفارش شما
+</div>
 
 <div class="invoice-line">
 <span>کد سفارش</span>
@@ -310,32 +655,48 @@ SRS
 </div>
 
 <div class="notice">
-پس از واریز وجه، ابتدا متن فاکتور را کپی کنید؛ سپس وارد پشتیبانی روبیکا شوید و متن فاکتور را همراه تصویر رسید پرداخت به‌صورت دستی ارسال کنید.
+ابتدا متن کامل فاکتور را کپی کنید.
+پس از کپی موفق، دکمه ورود به روبیکا فعال می‌شود.
+سپس مبلغ را پرداخت کرده و متن فاکتور را همراه تصویر رسید
+به پشتیبانی ارسال کنید.
 </div>
 
 <div class="actions">
 
-<button class="btn" onclick="copyInvoice()">
+<button class="btn" id="copyBtn" onclick="copyInvoice()">
 ۱. کپی متن کامل فاکتور
 </button>
 
-<a href="https://rubika.ir/Bbcfygcf"
-target="_blank" rel="noopener"
-class="btn btn-outline">
-۲. ورود به پشتیبانی و ثبت سفارش
-</a>
+<button class="btn btn-outline" id="rubikaBtn"
+onclick="openRubika()" disabled>
+۲. ورود به پشتیبانی روبیکا
+</button>
 
 </div>
 
-<button class="close" onclick="closeInvoice()">بستن فاکتور</button>
+<div class="copy-status" id="copyStatus">
+ابتدا باید فاکتور را کپی کنید.
+</div>
+
+<button class="close" onclick="closeInvoice()">
+بستن فاکتور
+</button>
+
 </div>
 </div>
 
 <script>
+
 let currentInvoice = "";
+let invoiceCopied = false;
+
+const rubikaUrl = "https://rubika.ir/Bbcfygcf";
 
 function toPersianNumber(value){
-return String(value).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+return String(value).replace(
+/\d/g,
+d => "۰۱۲۳۴۵۶۷۸۹"[d]
+);
 }
 
 function createInvoice(volume, price){
@@ -350,11 +711,15 @@ price.toLocaleString("en-US")
 );
 
 document.getElementById("orderCode").textContent = randomCode;
+
 document.getElementById("orderDate").textContent = date;
+
 document.getElementById("planName").textContent =
 "پلن " + toPersianNumber(volume) + " گیگابایت";
+
 document.getElementById("planVolume").textContent =
 toPersianNumber(volume) + " گیگابایت";
+
 document.getElementById("totalPrice").textContent =
 formattedPrice + " تومان";
 
@@ -374,35 +739,126 @@ currentInvoice =
 "نام صاحب کارت: آدغ\n" +
 "وضعیت: در انتظار تأیید پرداخت\n" +
 "------------------------\n" +
-"تصویر رسید پرداخت به این پیام پیوست شده است.";
+"تصویر رسید پرداخت باید همراه این پیام ارسال شود.";
+
+invoiceCopied = false;
+
+document.getElementById("rubikaBtn").disabled = true;
+
+document.getElementById("copyStatus").textContent =
+"ابتدا باید فاکتور را کپی کنید.";
+
+document.getElementById("copyBtn").disabled = false;
 
 document.getElementById("invoiceModal").classList.add("show");
+
 document.body.style.overflow = "hidden";
 }
 
 async function copyInvoice(){
+
+if(!currentInvoice) return;
+
+const copyBtn = document.getElementById("copyBtn");
+const status = document.getElementById("copyStatus");
+
+copyBtn.disabled = true;
+
+let success = false;
+
 try{
+
+if(navigator.clipboard && window.isSecureContext){
+
 await navigator.clipboard.writeText(currentInvoice);
-alert("متن کامل فاکتور کپی شد. حالا آن را در روبیکا ارسال کنید.");
-}catch(error){
+success = true;
+
+}else{
+
 const area = document.createElement("textarea");
+
 area.value = currentInvoice;
+area.style.position = "fixed";
+area.style.opacity = "0";
+
 document.body.appendChild(area);
+
+area.focus();
 area.select();
-document.execCommand("copy");
+
+success = document.execCommand("copy");
+
 area.remove();
-alert("متن فاکتور کپی شد.");
+
 }
+
+}catch(error){
+
+success = false;
+
+}
+
+if(success){
+
+invoiceCopied = true;
+
+document.getElementById("rubikaBtn").disabled = false;
+
+status.textContent =
+"✓ فاکتور با موفقیت کپی شد. اکنون می‌توانید وارد روبیکا شوید.";
+
+status.style.color = "#9de2a7";
+
+alert("فاکتور با موفقیت کپی شد. اکنون دکمه روبیکا فعال است.");
+
+}else{
+
+copyBtn.disabled = false;
+
+status.textContent =
+"کپی خودکار انجام نشد. اجازه کپی مرورگر را بررسی کنید و دوباره تلاش کنید.";
+
+status.style.color = "#e9cd91";
+
+alert("کپی انجام نشد. لطفاً دوباره تلاش کنید.");
+
+}
+
+}
+
+function openRubika(){
+
+if(!invoiceCopied){
+
+alert("ابتدا باید فاکتور را کپی کنید.");
+
+return;
+
+}
+
+window.open(rubikaUrl,"_blank","noopener");
+
 }
 
 function closeInvoice(){
+
 document.getElementById("invoiceModal").classList.remove("show");
+
 document.body.style.overflow = "";
+
 }
 
-document.getElementById("invoiceModal").addEventListener("click",function(e){
-if(e.target === this) closeInvoice();
-});
+document.getElementById("invoiceModal").addEventListener(
+"click",
+function(e){
+
+if(e.target === this){
+closeInvoice();
+}
+
+}
+);
+
 </script>
 
 </body>
