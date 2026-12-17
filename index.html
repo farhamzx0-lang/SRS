@@ -309,8 +309,6 @@ font-size:19px;
 letter-spacing:3px;
 }
 
-/* فاکتور */
-
 .modal{
 display:none;
 position:fixed;
@@ -526,9 +524,7 @@ SRS
 <h3>پلن ۵ گیگابایت</h3>
 <p>اشتراک با حجم ۵ گیگابایت</p>
 <div class="price">۴۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(5,40000)">
-خرید این پلن
-</button>
+<button class="btn" onclick="createInvoice(5,40000)">خرید این پلن</button>
 </div>
 
 <div class="card">
@@ -536,9 +532,7 @@ SRS
 <h3>پلن ۱۰ گیگابایت</h3>
 <p>اشتراک با حجم ۱۰ گیگابایت</p>
 <div class="price">۸۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(10,80000)">
-خرید این پلن
-</button>
+<button class="btn" onclick="createInvoice(10,80000)">خرید این پلن</button>
 </div>
 
 <div class="card">
@@ -546,9 +540,7 @@ SRS
 <h3>پلن ۲۰ گیگابایت</h3>
 <p>اشتراک با حجم ۲۰ گیگابایت</p>
 <div class="price">۱۶۰٬۰۰۰ <small>تومان</small></div>
-<button class="btn" onclick="createInvoice(20,160000)">
-خرید این پلن
-</button>
+<button class="btn" onclick="createInvoice(20,160000)">خرید این پلن</button>
 </div>
 
 </div>
@@ -559,12 +551,10 @@ SRS
 <strong>✦ زمان نامحدود</strong>
 <p>بدون محدودیت زمانی اشتراک</p>
 </div>
-
 <div class="feature">
 <strong>◇ پشتیبانی</strong>
 <p>پاسخگویی از طریق روبیکا</p>
 </div>
-
 <div class="feature">
 <strong>✧ سفارش آسان</strong>
 <p>فاکتور اختصاصی برای هر سفارش</p>
@@ -582,9 +572,7 @@ SRS
 
 <section class="info" id="support">
 <h2>پشتیبانی SRS</h2>
-<p>
-برای پیگیری سفارش و دریافت راهنمایی با پشتیبانی ارتباط بگیرید.
-</p>
+<p>برای پیگیری سفارش و دریافت راهنمایی با پشتیبانی ارتباط بگیرید.</p>
 
 <a href="https://rubika.ir/Bbcfygcf"
 target="_blank"
@@ -649,8 +637,7 @@ style="margin-top:18px">
 <div class="payment">
 <h3>اطلاعات پرداخت</h3>
 <p>بانک: پاسارگاد</p>
-<p>
-شماره کارت:
+<p>شماره کارت:
 <span class="card-number" dir="ltr">7639136829165022</span>
 </p>
 <p>به نام: آدغ</p>
@@ -669,7 +656,6 @@ style="margin-top:18px">
 </div>
 
 <div class="actions">
-
 <button class="btn" id="paidBtn" onclick="confirmPayment()">
 <span class="step-number">۱</span>
 پرداخت کردم
@@ -686,22 +672,18 @@ onclick="openRubika()" disabled>
 <span class="step-number">۳</span>
 ورود به روبیکا
 </button>
-
 </div>
 
 <div class="copy-status" id="copyStatus">
 ابتدا پرداخت را انجام دهید و گزینه پرداخت کردم را بزنید.
 </div>
 
-<button class="close" onclick="closeInvoice()">
-بستن فاکتور
-</button>
+<button class="close" onclick="closeInvoice()">بستن فاکتور</button>
 
 </div>
 </div>
 
 <script>
-
 let currentInvoice = "";
 let paymentConfirmed = false;
 let invoiceCopied = false;
@@ -717,7 +699,6 @@ d => "۰۱۲۳۴۵۶۷۸۹"[d]
 }
 
 function createInvoice(volume, price){
-
 const randomCode = "SRS-" +
 Math.random().toString(36).substring(2,7).toUpperCase();
 
@@ -729,13 +710,10 @@ price.toLocaleString("en-US")
 
 document.getElementById("orderCode").textContent = randomCode;
 document.getElementById("orderDate").textContent = date;
-
 document.getElementById("planName").textContent =
 "پلن " + toPersianNumber(volume) + " گیگابایت";
-
 document.getElementById("planVolume").textContent =
 toPersianNumber(volume) + " گیگابایت";
-
 document.getElementById("totalPrice").textContent =
 formattedPrice + " تومان";
 
@@ -776,101 +754,73 @@ document.body.style.overflow = "hidden";
 }
 
 function confirmPayment(){
-
 if(paymentConfirmed) return;
 
 paymentConfirmed = true;
-
 document.getElementById("paidBtn").disabled = true;
 document.getElementById("copyBtn").disabled = false;
 document.getElementById("paymentStatus").textContent =
 "پرداخت اعلام شده - در انتظار بررسی";
 
 const status = document.getElementById("copyStatus");
-
 status.textContent =
 "✓ مرحله اول انجام شد. اکنون متن فاکتور را کپی کنید.";
-
 status.style.color = "#9de2a7";
 }
 
 async function copyInvoice(){
-
 if(!currentInvoice || !paymentConfirmed) return;
 
 const copyBtn = document.getElementById("copyBtn");
 const status = document.getElementById("copyStatus");
-
 copyBtn.disabled = true;
 
 let success = false;
 
 try{
-
 if(navigator.clipboard && window.isSecureContext){
-
 await navigator.clipboard.writeText(currentInvoice);
 success = true;
-
 }else{
-
 const area = document.createElement("textarea");
 area.value = currentInvoice;
 area.style.position = "fixed";
 area.style.opacity = "0";
-
 document.body.appendChild(area);
 area.focus();
 area.select();
-
 success = document.execCommand("copy");
 area.remove();
-
 }
-
 }catch(error){
 success = false;
 }
 
 if(success){
-
 invoiceCopied = true;
-
 document.getElementById("rubikaBtn").disabled = false;
-
 status.textContent =
 "✓ فاکتور کپی شد. اکنون می‌توانید وارد روبیکا شوید.";
-
 status.style.color = "#9de2a7";
-
 alert("فاکتور با موفقیت کپی شد.");
-
 }else{
-
 copyBtn.disabled = false;
-
 status.textContent =
 "کپی انجام نشد. لطفاً دوباره تلاش کنید.";
-
 status.style.color = "#e9cd91";
-
 alert("کپی انجام نشد. دوباره تلاش کنید.");
-
 }
 }
 
 function openRubika(){
-
 if(!invoiceCopied){
 alert("ابتدا فاکتور را کپی کنید.");
 return;
 }
-
-window.open(rubikaUrl,"_blank","noopener");
+window.open(rubikaUrl,"_blank");
 }
 
 function closeInvoice(){
-
 document.getElementById("invoiceModal").classList.remove("show");
 document.body.style.overflow = "";
 }
@@ -883,7 +833,6 @@ closeInvoice();
 }
 }
 );
-
 </script>
 
 </body>
