@@ -405,6 +405,13 @@ display:inline-block;
 font-family:Arial,sans-serif;
 letter-spacing:1px;
 color:var(--light);
+font-weight:bold;
+}
+
+.card-copy{
+display:block;
+margin-top:12px;
+width:100%;
 }
 
 .notice{
@@ -649,10 +656,19 @@ style="margin-top:18px">
 <div class="payment">
 <h3>اطلاعات پرداخت</h3>
 <p>بانک: پاسارگاد</p>
+
 <p>
 شماره کارت:
-<span class="card-number" dir="ltr">7639136829165022</span>
+<span class="card-number" dir="ltr" id="displayCardNumber">
+7639 1368 2916 5022
+</span>
 </p>
+
+<button class="btn btn-outline card-copy"
+onclick="copyCardNumber()">
+کپی شماره کارت
+</button>
+
 <p>به نام: آدغ</p>
 </div>
 
@@ -716,6 +732,42 @@ d => "۰۱۲۳۴۵۶۷۸۹"[d]
 );
 }
 
+async function copyCardNumber(){
+
+try{
+
+if(navigator.clipboard && window.isSecureContext){
+
+await navigator.clipboard.writeText(cardNumber);
+
+}else{
+
+const area = document.createElement("textarea");
+area.value = cardNumber;
+area.style.position = "fixed";
+area.style.opacity = "0";
+
+document.body.appendChild(area);
+area.focus();
+area.select();
+
+const success = document.execCommand("copy");
+area.remove();
+
+if(!success) throw new Error("Copy failed");
+
+}
+
+alert("شماره کارت با موفقیت کپی شد.");
+
+}catch(error){
+
+alert("کپی شماره کارت انجام نشد. لطفاً دوباره تلاش کنید.");
+
+}
+
+}
+
 function createInvoice(volume, price){
 
 const randomCode = "SRS-" +
@@ -725,6 +777,11 @@ const date = new Date().toLocaleString("fa-IR");
 
 const formattedPrice = toPersianNumber(
 price.toLocaleString("en-US")
+);
+
+const formattedCard = cardNumber.replace(
+/(\d{4})(?=\d)/g,
+"$1 "
 );
 
 document.getElementById("orderCode").textContent = randomCode;
@@ -751,7 +808,7 @@ currentInvoice =
 "نوع سرویس: تانل‌شده\n" +
 "مبلغ قابل پرداخت: " + price.toLocaleString("en-US") + " تومان\n" +
 "بانک: پاسارگاد\n" +
-"شماره کارت: " + cardNumber + "\n" +
+"شماره کارت: " + formattedCard + "\n" +
 "نام صاحب کارت: آدغ\n" +
 "وضعیت: در انتظار تأیید پرداخت\n" +
 "------------------------\n" +
