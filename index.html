@@ -44,11 +44,7 @@ z-index:99999;
 display:flex;
 align-items:center;
 justify-content:center;
-background:radial-gradient(
-ellipse at center,
-#172039 0%,
-#080b15 75%
-);
+background:radial-gradient(ellipse at center,#172039 0%,#080b15 75%);
 opacity:1;
 visibility:visible;
 transition:opacity .85s ease,visibility .85s ease;
@@ -166,11 +162,7 @@ justify-content:center;
 text-align:center;
 padding:25px 15px 45px;
 position:relative;
-background:radial-gradient(
-ellipse at center,
-#172039 0%,
-#080b15 75%
-);
+background:radial-gradient(ellipse at center,#172039 0%,#080b15 75%);
 border-bottom:1px solid var(--border);
 }
 
@@ -271,11 +263,7 @@ gap:22px;
 
 .card{
 position:relative;
-background:linear-gradient(
-145deg,
-rgba(22,31,49,.96),
-rgba(10,15,27,.98)
-);
+background:linear-gradient(145deg,rgba(22,31,49,.96),rgba(10,15,27,.98));
 border:1px solid var(--border);
 border-radius:15px;
 padding:30px 22px;
@@ -291,12 +279,7 @@ top:0;
 right:20%;
 left:20%;
 height:2px;
-background:linear-gradient(
-90deg,
-transparent,
-var(--gold),
-transparent
-);
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
 
 .card:hover{
@@ -428,6 +411,59 @@ border-radius:10px;
 font-size:12px;
 color:#e9cd91;
 margin-top:20px;
+}
+
+/* دانلود برنامه‌ها */
+
+.app-downloads{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+margin-top:25px;
+}
+
+.app-download-card{
+background:linear-gradient(145deg,rgba(22,31,49,.96),rgba(10,15,27,.98));
+border:1px solid var(--border);
+border-radius:14px;
+padding:25px 18px;
+text-align:center;
+transition:.3s;
+}
+
+.app-download-card:hover{
+transform:translateY(-5px);
+border-color:var(--gold);
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.app-download-icon{
+width:52px;
+height:52px;
+display:grid;
+place-items:center;
+margin:0 auto 12px;
+border:1px solid var(--gold);
+border-radius:14px;
+color:var(--light);
+font-size:25px;
+font-weight:bold;
+}
+
+.app-download-card h3{
+color:var(--light);
+font-size:17px;
+margin-bottom:8px;
+}
+
+.app-download-card p{
+color:var(--muted);
+font-size:12px;
+margin-bottom:18px;
+}
+
+.app-download-card .btn{
+width:100%;
 }
 
 /* فوتر */
@@ -827,11 +863,11 @@ SRS
 </p>
 
 <ul>
-<li>انتخاب پلن و مشاهده فاکتور</li>
-<li>پرداخت مبلغ به شماره کارت اعلام‌شده</li>
-<li>انتخاب گزینه پرداخت کردم</li>
-<li>کپی متن کامل فاکتور</li>
-<li>ورود به روبیکا و ارسال فاکتور به همراه تصویر رسید</li>
+<li>1. انتخاب پلن و مشاهده فاکتور</li>
+<li>2. پرداخت مبلغ به شماره کارت اعلام‌شده</li>
+<li>3. انتخاب گزینه پرداخت کردم</li>
+<li>4. کپی متن کامل فاکتور</li>
+<li>5. ورود به روبیکا و ارسال فاکتور به همراه تصویر رسید</li>
 </ul>
 
 </section>
@@ -843,39 +879,39 @@ SRS
 <h2>آموزش اتصال به سرویس SRS</h2>
 
 <p>
-برای استفاده از سرویس، می‌توانید از برنامه Hiddify استفاده کنید.
+برای استفاده از سرویس، می‌توانید از برنامه Hiddify یا Happ استفاده کنید.
 مراحل زیر به زبان ساده توضیح داده شده‌اند.
 </p>
 
 <div class="tutorial-grid">
 
 <div class="tutorial-step">
-<strong>مرحله ۱: نصب برنامه</strong>
-<p>برنامه Hiddify را از وب‌سایت رسمی یا فروشگاه معتبر برنامه‌ها دریافت و نصب کنید.</p>
+<strong>مرحله 1: نصب برنامه</strong>
+<p>یکی از برنامه‌های Hiddify یا Happ را از بخش دانلود همین صفحه دریافت و نصب کنید.</p>
 </div>
 
 <div class="tutorial-step">
-<strong>مرحله ۲: دریافت اطلاعات سرویس</strong>
+<strong>مرحله 2: دریافت اطلاعات سرویس</strong>
 <p>پس از تکمیل سفارش و دریافت اطلاعات اشتراک از پشتیبانی، لینک یا اطلاعات اتصال خود را آماده کنید.</p>
 </div>
 
 <div class="tutorial-step">
-<strong>مرحله ۳: افزودن اشتراک</strong>
-<p>برنامه Hiddify را باز کنید و گزینه افزودن پروفایل یا واردکردن لینک اشتراک را انتخاب کنید. لینک دریافتی را وارد کنید.</p>
+<strong>مرحله 3: افزودن اشتراک</strong>
+<p>برنامه را باز کنید و گزینه افزودن پروفایل یا واردکردن لینک اشتراک را انتخاب کنید. لینک دریافتی را وارد کنید.</p>
 </div>
 
 <div class="tutorial-step">
-<strong>مرحله ۴: اتصال</strong>
+<strong>مرحله 4: اتصال</strong>
 <p>پس از اضافه‌شدن پروفایل، آن را انتخاب کنید و دکمه اتصال برنامه را بزنید. در صورت درخواست، اجازه اتصال را تأیید کنید.</p>
 </div>
 
 <div class="tutorial-step">
-<strong>مرحله ۵: بررسی اتصال</strong>
+<strong>مرحله 5: بررسی اتصال</strong>
 <p>وضعیت برنامه را بررسی کنید. اگر اتصال برقرار نشد، اینترنت دستگاه و صحت اطلاعات اشتراک را بررسی کنید.</p>
 </div>
 
 <div class="tutorial-step">
-<strong>مرحله ۶: دریافت راهنمایی</strong>
+<strong>مرحله 6: دریافت راهنمایی</strong>
 <p>اگر در نصب یا اتصال مشکل داشتید، از طریق بخش پشتیبانی با ما ارتباط بگیرید.</p>
 </div>
 
@@ -886,11 +922,47 @@ SRS
 نام گزینه‌ها ممکن است با توجه به نسخه برنامه کمی متفاوت باشد.
 </div>
 
-<p style="margin-top:22px">
-<a href="https://hiddify.com/" target="_blank" rel="noopener" class="btn btn-outline">
-وب‌سایت رسمی Hiddify
+<!-- دانلود برنامه‌ها -->
+
+<div class="app-downloads">
+
+<div class="app-download-card">
+
+<div class="app-download-icon">H</div>
+
+<h3>دانلود Hiddify</h3>
+
+<p>دریافت نسخه رسمی برنامه از فروشگاه Google Play</p>
+
+<a
+href="https://play.google.com/store/apps/details?id=app.hiddify.com"
+target="_blank"
+rel="noopener"
+class="btn">
+دانلود Hiddify
 </a>
-</p>
+
+</div>
+
+<div class="app-download-card">
+
+<div class="app-download-icon">H</div>
+
+<h3>دانلود Happ (HAP)</h3>
+
+<p>دریافت برنامه Happ از فروشگاه Google Play</p>
+
+<a
+href="https://play.google.com/store/apps/details?id=com.happproxy"
+target="_blank"
+rel="noopener"
+class="btn">
+دانلود Happ
+</a>
+
+</div>
+
+</div>
 
 </section>
 
@@ -959,19 +1031,19 @@ target="_blank" rel="noopener" class="btn" style="margin-top:18px">
 
 <div class="guide-text">
 
-<h3>10 انتخاب پلن</h3>
+<h3>1. انتخاب پلن</h3>
 <p>شما پلن موردنظر خود را انتخاب کرده‌اید. حجم و مبلغ پلن در فاکتور نمایش داده می‌شود.</p>
 
-<h3>20 پرداخت مبلغ</h3>
+<h3>2. پرداخت مبلغ</h3>
 <p>پس از مشاهده فاکتور، مبلغ دقیق سفارش را به شماره کارت درج‌شده در فاکتور واریز کنید.</p>
 
-<h3>30 اعلام پرداخت</h3>
+<h3>3. اعلام پرداخت</h3>
 <p>پس از انجام پرداخت، دکمه «پرداخت کردم» را در فاکتور انتخاب کنید.</p>
 
-<h3>40 کپی فاکتور</h3>
+<h3>4. کپی فاکتور</h3>
 <p>متن کامل فاکتور را کپی کنید تا اطلاعات سفارش شما برای ارسال به پشتیبانی آماده باشد.</p>
 
-<h3>50 ارسال رسید و فاکتور</h3>
+<h3>5. ارسال رسید و فاکتور</h3>
 <p>وارد روبیکا شوید، متن فاکتور کپی‌شده و تصویر رسید پرداخت را برای پشتیبانی ارسال کنید.</p>
 
 <div class="warning">
@@ -1064,27 +1136,27 @@ onclick="copyCard()">
 
 <div class="notice">
 پس از پرداخت، سه مرحله زیر را به ترتیب انجام دهید:
-<br>10 پرداخت کردم
-<br>20 کپی متن کامل فاکتور
-<br>30 ورود به روبیکا و ارسال فاکتور و رسید
+<br>1. پرداخت کردم
+<br>2. کپی متن کامل فاکتور
+<br>3. ورود به روبیکا و ارسال فاکتور و رسید
 </div>
 
 <div class="actions">
 
 <button class="btn" id="paidBtn" onclick="confirmPayment()">
-<span class="step-number">۱</span>
+<span class="step-number">1</span>
 پرداخت کردم
 </button>
 
 <button class="btn btn-outline" id="copyBtn"
 onclick="copyInvoice()" disabled>
-<span class="step-number">۲</span>
+<span class="step-number">2</span>
 کپی متن کامل فاکتور
 </button>
 
 <button class="btn btn-outline" id="rubikaBtn"
 onclick="openRubika()" disabled>
-<span class="step-number">۳</span>
+<span class="step-number">3</span>
 ورود به روبیکا
 </button>
 
@@ -1114,13 +1186,15 @@ const rubikaUrl="https://rubika.ir/SRS_servis";
 
 const cardNumber="5022291613687639";
 
-/* تبدیل اعداد به فارسی */
+/* تبدیل اعداد فارسی به لاتین */
 
 function toPersianNumber(value){
+
 return String(value).replace(
-/[0-9]/g,
-d=>"۰۱۲۳۴۵۶۷۸۹"[d]
+/[۰-۹]/g,
+d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d).toString()
 );
+
 }
 
 /* ابزار کپی متن */
@@ -1188,7 +1262,7 @@ function createInvoice(volume,price){
 const randomCode="SRS-"+Math.random()
 .toString(36).substring(2,7).toUpperCase();
 
-const date=new Date().toLocaleString("fa-IR");
+const date=new Date().toLocaleString("fa-IR-u-nu-latn");
 
 const formattedPrice=toPersianNumber(
 price.toLocaleString("en-US")
