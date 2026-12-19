@@ -17,6 +17,9 @@
 --text:#f5f0e5;
 --muted:#aaaeb9;
 --border:rgba(214,179,106,.25);
+--cyan:#00d9ff;
+--blue:#167bff;
+--purple:#795cff;
 }
 
 *{
@@ -31,9 +34,37 @@ background:var(--bg);
 color:var(--text);
 font-family:Tahoma,Arial,sans-serif;
 line-height:1.9;
+position:relative;
+isolation:isolate;
+overflow-x:hidden;
 }
 
 button,a{font-family:inherit}
+
+/* لایه فناوری پس زمینه */
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 10% 20%,rgba(0,180,255,.075),transparent 40%),
+radial-gradient(ellipse at 90% 65%,rgba(110,75,255,.07),transparent 40%),
+repeating-linear-gradient(
+0deg,
+transparent 0px,
+transparent 49px,
+rgba(0,217,255,.018) 50px
+),
+repeating-linear-gradient(
+90deg,
+transparent 0px,
+transparent 49px,
+rgba(0,217,255,.018) 50px
+);
+}
 
 /* انیمیشن ورود لوگوی SRS */
 
@@ -44,10 +75,25 @@ z-index:99999;
 display:flex;
 align-items:center;
 justify-content:center;
-background:radial-gradient(ellipse at center,#172039 0%,#080b15 75%);
+background:
+radial-gradient(ellipse at 50% 45%,rgba(0,180,255,.12),transparent 40%),
+radial-gradient(ellipse at center,#172039 0%,#080b15 75%);
 opacity:1;
 visibility:visible;
 transition:opacity .85s ease,visibility .85s ease;
+}
+
+#srs-intro:after{
+content:"";
+position:absolute;
+width:min(85vw,450px);
+aspect-ratio:1;
+border:1px solid rgba(0,217,255,.12);
+border-radius:50%;
+box-shadow:
+0 0 45px rgba(0,180,255,.08),
+inset 0 0 45px rgba(0,180,255,.05);
+pointer-events:none;
 }
 
 #srs-intro img{
@@ -83,7 +129,9 @@ from{
 filter:drop-shadow(0 0 8px rgba(214,179,106,.35));
 }
 to{
-filter:drop-shadow(0 0 28px rgba(231,189,98,.85));
+filter:
+drop-shadow(0 0 22px rgba(0,217,255,.4))
+drop-shadow(0 0 28px rgba(231,189,98,.65));
 }
 }
 
@@ -111,6 +159,7 @@ gap:15px;
 background:rgba(8,11,21,.95);
 backdrop-filter:blur(16px);
 border-bottom:1px solid var(--border);
+box-shadow:0 5px 25px rgba(0,0,0,.2);
 }
 
 .logo{
@@ -132,6 +181,9 @@ display:grid;
 place-items:center;
 transform:rotate(45deg);
 font-size:23px;
+box-shadow:
+0 0 12px rgba(0,217,255,.12),
+inset 0 0 12px rgba(214,179,106,.08);
 }
 
 .logo-symbol span{transform:rotate(-45deg)}
@@ -146,10 +198,13 @@ nav a{
 color:#d9d4c8;
 text-decoration:none;
 font-size:13px;
-transition:.2s;
+transition:.25s;
 }
 
-nav a:hover{color:var(--light)}
+nav a:hover{
+color:var(--cyan);
+text-shadow:0 0 12px rgba(0,217,255,.6);
+}
 
 /* صفحه اصلی */
 
@@ -162,8 +217,30 @@ justify-content:center;
 text-align:center;
 padding:25px 15px 45px;
 position:relative;
-background:radial-gradient(ellipse at center,#172039 0%,#080b15 75%);
+background:
+radial-gradient(ellipse at 50% 45%,rgba(0,180,255,.10),transparent 48%),
+radial-gradient(ellipse at center,#172039 0%,#080b15 75%);
 border-bottom:1px solid var(--border);
+overflow:hidden;
+}
+
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+background:linear-gradient(
+115deg,
+transparent 30%,
+rgba(0,217,255,.035) 50%,
+transparent 70%
+);
+animation:heroScan 9s linear infinite;
+}
+
+@keyframes heroScan{
+from{transform:translateX(-100%)}
+to{transform:translateX(100%)}
 }
 
 .hero-visual{
@@ -174,6 +251,8 @@ background-image:url("images/srs-bg.png");
 background-position:center center;
 background-size:contain;
 background-repeat:no-repeat;
+position:relative;
+filter:drop-shadow(0 0 18px rgba(0,180,255,.10));
 }
 
 .hero-content{
@@ -181,12 +260,15 @@ max-width:750px;
 background:transparent;
 padding:10px 20px;
 border-radius:18px;
+position:relative;
+z-index:1;
 }
 
 .hero-tag{
 color:var(--gold);
 font-size:13px;
 letter-spacing:3px;
+text-shadow:0 0 15px rgba(0,217,255,.25);
 }
 
 .hero h1{
@@ -195,7 +277,10 @@ margin:10px 0;
 text-shadow:0 3px 15px #000;
 }
 
-.hero h1 span{color:var(--light)}
+.hero h1 span{
+color:var(--light);
+text-shadow:0 0 20px rgba(0,217,255,.22);
+}
 
 .hero p{
 color:#fff;
@@ -254,6 +339,8 @@ color:var(--muted);
 font-size:13px;
 margin-bottom:35px;
 }
+
+/* کارت پلن های عادی */
 
 .cards{
 display:grid;
@@ -317,6 +404,171 @@ font-size:12px;
 color:var(--muted);
 }
 
+/* بخش اختصاصی TITAN */
+
+.titan-section{
+margin-top:65px;
+padding:32px 22px;
+position:relative;
+overflow:hidden;
+border:1px solid rgba(0,217,255,.35);
+border-radius:22px;
+background:
+radial-gradient(ellipse at 50% 0%,rgba(0,217,255,.13),transparent 55%),
+linear-gradient(145deg,#101d32,#080d19 80%);
+box-shadow:
+0 0 35px rgba(0,180,255,.07),
+inset 0 0 30px rgba(0,217,255,.025);
+}
+
+.titan-section:before{
+content:"";
+position:absolute;
+top:0;
+left:10%;
+right:10%;
+height:2px;
+background:linear-gradient(
+90deg,
+transparent,
+var(--cyan),
+var(--purple),
+var(--cyan),
+transparent
+);
+box-shadow:0 0 15px var(--cyan);
+}
+
+.titan-header{
+text-align:center;
+margin-bottom:30px;
+position:relative;
+z-index:1;
+}
+
+.titan-badge{
+display:inline-block;
+padding:4px 16px;
+border:1px solid rgba(0,217,255,.5);
+border-radius:30px;
+color:var(--cyan);
+font-size:11px;
+letter-spacing:2px;
+background:rgba(0,217,255,.07);
+box-shadow:0 0 15px rgba(0,217,255,.1);
+}
+
+.titan-title{
+font-size:clamp(30px,5vw,43px);
+letter-spacing:4px;
+color:#eafaff;
+margin-top:10px;
+text-shadow:0 0 18px rgba(0,217,255,.35);
+}
+
+.titan-subtitle{
+color:#9ac8dc;
+font-size:13px;
+margin-top:5px;
+}
+
+.titan-divider{
+width:90px;
+height:2px;
+margin:15px auto;
+background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+
+.titan-cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;
+position:relative;
+z-index:1;
+}
+
+.titan-card{
+position:relative;
+text-align:center;
+padding:27px 18px;
+border:1px solid rgba(0,217,255,.25);
+border-radius:16px;
+background:
+linear-gradient(145deg,rgba(15,35,57,.98),rgba(8,14,26,.99));
+transition:.3s;
+overflow:hidden;
+}
+
+.titan-card:before{
+content:"";
+position:absolute;
+top:0;
+left:15%;
+right:15%;
+height:2px;
+background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+
+.titan-card:hover{
+transform:translateY(-7px);
+border-color:var(--cyan);
+box-shadow:
+0 12px 30px rgba(0,0,0,.35),
+0 0 22px rgba(0,217,255,.12);
+}
+
+.titan-icon{
+font-size:35px;
+color:var(--cyan);
+text-shadow:0 0 18px rgba(0,217,255,.5);
+margin-bottom:8px;
+}
+
+.titan-card h3{
+font-size:21px;
+color:#e5faff;
+letter-spacing:1px;
+}
+
+.titan-card p{
+font-size:12px;
+color:#91b6cb;
+margin:8px 0;
+}
+
+.titan-price{
+font-size:23px;
+font-weight:bold;
+color:var(--cyan);
+margin:17px 0;
+text-shadow:0 0 12px rgba(0,217,255,.25);
+}
+
+.titan-price small{
+font-size:12px;
+color:#91b6cb;
+}
+
+.titan-card .btn{
+width:100%;
+background:linear-gradient(135deg,#00d9ff,#167bff);
+color:#06111e;
+box-shadow:0 0 15px rgba(0,217,255,.13);
+}
+
+.titan-card .btn:hover{
+box-shadow:0 0 25px rgba(0,217,255,.35);
+}
+
+.titan-note{
+text-align:center;
+color:#9abbd0;
+font-size:12px;
+margin-top:23px;
+}
+
+/* امکانات */
+
 .features{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
@@ -330,6 +582,12 @@ padding:22px 12px;
 border:1px solid var(--border);
 border-radius:12px;
 background:rgba(16,24,43,.85);
+transition:.3s;
+}
+
+.feature:hover{
+border-color:rgba(0,217,255,.4);
+box-shadow:0 0 20px rgba(0,217,255,.06);
 }
 
 .feature .symbol{
@@ -413,7 +671,7 @@ color:#e9cd91;
 margin-top:20px;
 }
 
-/* دانلود برنامه‌ها */
+/* دانلود برنامه ها */
 
 .app-downloads{
 display:grid;
@@ -462,9 +720,7 @@ font-size:12px;
 margin-bottom:18px;
 }
 
-.app-download-card .btn{
-width:100%;
-}
+.app-download-card .btn{width:100%}
 
 /* فوتر */
 
@@ -494,7 +750,10 @@ margin:15px 0;
 .footer-links a{
 color:var(--muted);
 text-decoration:none;
+transition:.2s;
 }
+
+.footer-links a:hover{color:var(--cyan)}
 
 /* پنجره راهنما و فاکتور */
 
@@ -547,9 +806,7 @@ font-size:15px;
 margin:15px 0 5px;
 }
 
-.guide-text li{
-margin:7px 20px 7px 0;
-}
+.guide-text li{margin:7px 20px 7px 0}
 
 .dialog-actions{
 display:grid;
@@ -719,6 +976,19 @@ padding:40px 0;
 
 .dialog,.invoice{padding:19px}
 
+.titan-section{
+padding:25px 15px;
+margin-top:45px;
+}
+
+.titan-cards{
+grid-template-columns:1fr;
+}
+
+.titan-card{
+padding:25px 18px;
+}
+
 }
 
 @media(max-width:380px){
@@ -752,6 +1022,7 @@ SRS
 <nav>
 <a href="#home">خانه</a>
 <a href="#plans">محصولات</a>
+<a href="#titan">TITAN</a>
 <a href="#services">خدمات</a>
 <a href="#tutorial">آموزش اتصال</a>
 <a href="#about">درباره ما</a>
@@ -782,7 +1053,7 @@ SRS
 
 <div class="container">
 
-<!-- محصولات -->
+<!-- محصولات معمولی -->
 
 <section id="plans">
 
@@ -798,27 +1069,114 @@ SRS
 <div class="card-icon">◇</div>
 <h3>پلن 5 گیگابایت</h3>
 <p>اشتراک با حجم 5 گیگابایت</p>
-<div class="price">50000 <small>تومان</small></div>
-<button class="btn" onclick="showGuide(5,50000)">خرید این پلن</button>
+<div class="price">50,000 <small>تومان</small></div>
+<button class="btn" onclick="showGuide(5,50000,'پلن 5 گیگابایت')">خرید این پلن</button>
 </div>
 
 <div class="card">
 <div class="card-icon">✧</div>
 <h3>پلن 10 گیگابایت</h3>
 <p>اشتراک با حجم 10 گیگابایت</p>
-<div class="price">100000 <small>تومان</small></div>
-<button class="btn" onclick="showGuide(10,100000)">خرید این پلن</button>
+<div class="price">100,000 <small>تومان</small></div>
+<button class="btn" onclick="showGuide(10,100000,'پلن 10 گیگابایت')">خرید این پلن</button>
 </div>
 
 <div class="card">
 <div class="card-icon">♛</div>
 <h3>پلن 20 گیگابایت</h3>
 <p>اشتراک با حجم 20 گیگابایت</p>
-<div class="price">180000 <small>تومان</small></div>
-<button class="btn" onclick="showGuide(20,180000)">خرید این پلن</button>
+<div class="price">180,000 <small>تومان</small></div>
+<button class="btn" onclick="showGuide(20,180000,'پلن 20 گیگابایت')">خرید این پلن</button>
 </div>
 
 </div>
+</section>
+
+<!-- بخش مستقل TITAN -->
+
+<section class="titan-section" id="titan">
+
+<div class="titan-header">
+
+<div class="titan-badge">EXCLUSIVE HIGH PERFORMANCE SERIES</div>
+
+<h2 class="titan-title">SRS TITAN</h2>
+
+<div class="titan-divider"></div>
+
+<p class="titan-subtitle">
+نسل ویژه اشتراک‌های SRS | تجربه‌ای متفاوت
+</p>
+
+</div>
+
+<div class="titan-cards">
+
+<div class="titan-card">
+
+<div class="titan-icon">✦</div>
+
+<h3>TITAN 10GB</h3>
+
+<p>اشتراک اختصاصی ویژه با حجم 10 گیگابایت</p>
+
+<div class="titan-price">
+150,000 <small>تومان</small>
+</div>
+
+<button class="btn"
+onclick="showGuide(10,150000,'SRS TITAN 10GB')">
+خرید TITAN 10
+</button>
+
+</div>
+
+<div class="titan-card">
+
+<div class="titan-icon">◈</div>
+
+<h3>TITAN 20GB</h3>
+
+<p>اشتراک اختصاصی ویژه با حجم 20 گیگابایت</p>
+
+<div class="titan-price">
+300,000 <small>تومان</small>
+</div>
+
+<button class="btn"
+onclick="showGuide(20,300000,'SRS TITAN 20GB')">
+خرید TITAN 20
+</button>
+
+</div>
+
+<div class="titan-card">
+
+<div class="titan-icon">♛</div>
+
+<h3>TITAN 30GB</h3>
+
+<p>اشتراک اختصاصی ویژه با حجم 30 گیگابایت</p>
+
+<div class="titan-price">
+450,000 <small>تومان</small>
+</div>
+
+<button class="btn"
+onclick="showGuide(30,450000,'SRS TITAN 30GB')">
+خرید TITAN 30
+</button>
+
+</div>
+
+</div>
+
+<p class="titan-note">
+SRS TITAN • EXCLUSIVE • PREMIUM
+<br>
+هر 10 گیگابایت: 150,000 تومان
+</p>
+
 </section>
 
 <!-- امکانات -->
@@ -1009,6 +1367,7 @@ target="_blank" rel="noopener" class="btn" style="margin-top:18px">
 <div class="footer-links">
 <a href="#home">خانه</a>
 <a href="#plans">محصولات</a>
+<a href="#titan">TITAN</a>
 <a href="#tutorial">آموزش اتصال</a>
 <a href="#support">پشتیبانی</a>
 </div>
@@ -1175,6 +1534,7 @@ onclick="openRubika()" disabled>
 
 let selectedVolume=0;
 let selectedPrice=0;
+let selectedPlanName="";
 
 let currentInvoice="";
 let paymentConfirmed=false;
@@ -1231,10 +1591,11 @@ return true;
 
 /* راهنمای خرید */
 
-function showGuide(volume,price){
+function showGuide(volume,price,planName){
 
 selectedVolume=volume;
 selectedPrice=price;
+selectedPlanName=planName;
 
 document.getElementById("guideModal").classList.add("show");
 document.body.style.overflow="hidden";
@@ -1244,7 +1605,12 @@ document.body.style.overflow="hidden";
 function acceptGuide(){
 
 document.getElementById("guideModal").classList.remove("show");
-createInvoice(selectedVolume,selectedPrice);
+
+createInvoice(
+selectedVolume,
+selectedPrice,
+selectedPlanName
+);
 
 }
 
@@ -1257,7 +1623,7 @@ document.body.style.overflow="";
 
 /* ساخت فاکتور */
 
-function createInvoice(volume,price){
+function createInvoice(volume,price,planName){
 
 const randomCode="SRS-"+Math.random()
 .toString(36).substring(2,7).toUpperCase();
@@ -1271,11 +1637,10 @@ price.toLocaleString("en-US")
 document.getElementById("orderCode").textContent=randomCode;
 document.getElementById("orderDate").textContent=date;
 
-document.getElementById("planName").textContent=
-"پلن "+toPersianNumber(volume)+" گیگابایت";
+document.getElementById("planName").textContent=planName;
 
 document.getElementById("planVolume").textContent=
-toPersianNumber(volume)+" گیگابایت";
+toPersianNumber(volume)+" GB";
 
 document.getElementById("totalPrice").textContent=
 formattedPrice+" تومان";
@@ -1286,8 +1651,8 @@ currentInvoice=
 "کد سفارش: "+randomCode+"\n"+
 "تاریخ سفارش: "+date+"\n"+
 "نام فروشگاه: SRS\n"+
-"پلن انتخابی: "+volume+" گیگابایت\n"+
-"حجم اشتراک: "+volume+" گیگابایت\n"+
+"پلن انتخابی: "+planName+"\n"+
+"حجم اشتراک: "+volume+" GB\n"+
 "مدت اعتبار: نامحدود زمانی\n"+
 "نوع سرویس: تانل‌شده\n"+
 "مبلغ قابل پرداخت: "+price.toLocaleString("en-US")+" تومان\n"+
