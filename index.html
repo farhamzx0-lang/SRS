@@ -40,33 +40,56 @@ overflow-x:hidden;
 }
 
 button,a{font-family:inherit}
+button{color:inherit}
 
-/* لایه فناوری پس زمینه */
+/* پس زمینه دیجیتالی */
 
 body:before{
 content:"";
 position:fixed;
 inset:0;
-z-index:-1;
+z-index:-3;
 pointer-events:none;
 background:
 radial-gradient(ellipse at 10% 20%,rgba(0,180,255,.075),transparent 40%),
 radial-gradient(ellipse at 90% 65%,rgba(110,75,255,.07),transparent 40%),
-repeating-linear-gradient(
-0deg,
-transparent 0px,
-transparent 49px,
-rgba(0,217,255,.018) 50px
-),
-repeating-linear-gradient(
-90deg,
-transparent 0px,
-transparent 49px,
-rgba(0,217,255,.018) 50px
-);
+repeating-linear-gradient(0deg,transparent 0px,transparent 49px,rgba(0,217,255,.018) 50px),
+repeating-linear-gradient(90deg,transparent 0px,transparent 49px,rgba(0,217,255,.018) 50px);
 }
 
-/* انیمیشن ورود لوگوی SRS */
+#particles{
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+overflow:hidden;
+}
+
+.particle{
+position:absolute;
+width:3px;
+height:3px;
+border-radius:50%;
+background:var(--cyan);
+box-shadow:0 0 9px var(--cyan),0 0 18px var(--cyan);
+opacity:.55;
+animation:particleFloat linear infinite;
+}
+
+.particle.gold{
+background:var(--gold);
+box-shadow:0 0 9px var(--gold),0 0 18px var(--gold);
+}
+
+@keyframes particleFloat{
+0%{transform:translate3d(0,0,0);opacity:0}
+15%{opacity:.7}
+50%{transform:translate3d(35px,-100px,0)}
+85%{opacity:.6}
+100%{transform:translate3d(-20px,-220px,0);opacity:0}
+}
+
+/* لوگوی ورودی */
 
 #srs-intro{
 position:fixed;
@@ -90,9 +113,7 @@ width:min(85vw,450px);
 aspect-ratio:1;
 border:1px solid rgba(0,217,255,.12);
 border-radius:50%;
-box-shadow:
-0 0 45px rgba(0,180,255,.08),
-inset 0 0 45px rgba(0,180,255,.05);
+box-shadow:0 0 45px rgba(0,180,255,.08),inset 0 0 45px rgba(0,180,255,.05);
 pointer-events:none;
 }
 
@@ -100,9 +121,7 @@ pointer-events:none;
 width:min(72vw,320px);
 max-height:70vh;
 object-fit:contain;
-animation:
-srsLogoReveal 1.6s ease both,
-srsLogoGlow 1.8s ease-in-out 1.6s infinite alternate;
+animation:srsLogoReveal 1.6s ease both,srsLogoGlow 1.8s ease-in-out 1.6s infinite alternate;
 }
 
 #srs-intro.hide{
@@ -112,54 +131,50 @@ pointer-events:none;
 }
 
 @keyframes srsLogoReveal{
-from{
-opacity:0;
-transform:scale(.72);
-filter:blur(10px);
-}
-to{
-opacity:1;
-transform:scale(1);
-filter:blur(0);
-}
+from{opacity:0;transform:scale(.72);filter:blur(10px)}
+to{opacity:1;transform:scale(1);filter:blur(0)}
 }
 
 @keyframes srsLogoGlow{
-from{
-filter:drop-shadow(0 0 8px rgba(214,179,106,.35));
-}
-to{
-filter:
-drop-shadow(0 0 22px rgba(0,217,255,.4))
-drop-shadow(0 0 28px rgba(231,189,98,.65));
-}
+from{filter:drop-shadow(0 0 8px rgba(214,179,106,.35))}
+to{filter:drop-shadow(0 0 22px rgba(0,217,255,.4)) drop-shadow(0 0 28px rgba(231,189,98,.65))}
 }
 
-@media(prefers-reduced-motion:reduce){
-#srs-intro img{
-animation:none;
-opacity:1;
-}
-#srs-intro{
-transition:none;
-}
-}
-
-/* هدر */
+/* هدر شیشه ای */
 
 header{
 position:sticky;
 top:0;
 z-index:20;
-padding:12px 6%;
+padding:13px 6%;
 display:flex;
 align-items:center;
 justify-content:space-between;
 gap:15px;
-background:rgba(8,11,21,.95);
-backdrop-filter:blur(16px);
-border-bottom:1px solid var(--border);
+background:rgba(8,11,21,.58);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(0,217,255,.15);
 box-shadow:0 5px 25px rgba(0,0,0,.2);
+transition:.35s;
+}
+
+header:after{
+content:"";
+position:absolute;
+bottom:-1px;
+left:10%;
+right:10%;
+height:1px;
+background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);
+box-shadow:0 0 12px rgba(0,217,255,.5);
+}
+
+header.scrolled{
+padding-top:8px;
+padding-bottom:8px;
+background:rgba(8,11,21,.94);
+box-shadow:0 8px 30px rgba(0,0,0,.4);
 }
 
 .logo{
@@ -181,9 +196,7 @@ display:grid;
 place-items:center;
 transform:rotate(45deg);
 font-size:23px;
-box-shadow:
-0 0 12px rgba(0,217,255,.12),
-inset 0 0 12px rgba(214,179,106,.08);
+box-shadow:0 0 12px rgba(0,217,255,.12),inset 0 0 12px rgba(214,179,106,.08);
 }
 
 .logo-symbol span{transform:rotate(-45deg)}
@@ -199,12 +212,23 @@ color:#d9d4c8;
 text-decoration:none;
 font-size:13px;
 transition:.25s;
+position:relative;
 }
 
-nav a:hover{
-color:var(--cyan);
-text-shadow:0 0 12px rgba(0,217,255,.6);
+nav a:after{
+content:"";
+position:absolute;
+bottom:-7px;
+right:0;
+width:0;
+height:1px;
+background:var(--cyan);
+box-shadow:0 0 8px var(--cyan);
+transition:.3s;
 }
+
+nav a:hover{color:var(--cyan)}
+nav a:hover:after{width:100%}
 
 /* صفحه اصلی */
 
@@ -229,12 +253,7 @@ content:"";
 position:absolute;
 inset:0;
 pointer-events:none;
-background:linear-gradient(
-115deg,
-transparent 30%,
-rgba(0,217,255,.035) 50%,
-transparent 70%
-);
+background:linear-gradient(115deg,transparent 30%,rgba(0,217,255,.045) 50%,transparent 70%);
 animation:heroScan 9s linear infinite;
 }
 
@@ -288,6 +307,8 @@ font-size:15px;
 margin-bottom:25px;
 }
 
+/* دکمه ها */
+
 .btn{
 display:inline-block;
 padding:11px 25px;
@@ -299,8 +320,24 @@ font-weight:bold;
 text-decoration:none;
 font-size:14px;
 cursor:pointer;
-transition:.25s;
+transition:.3s;
+position:relative;
+overflow:hidden;
 }
+
+.btn:before{
+content:"";
+position:absolute;
+top:0;
+left:-120%;
+width:70%;
+height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+transform:skewX(-20deg);
+transition:.6s;
+}
+
+.btn:hover:before{left:150%}
 
 .btn:hover:not(:disabled){
 transform:translateY(-3px);
@@ -319,6 +356,30 @@ color:var(--light);
 border:1px solid var(--gold);
 }
 
+/* خطوط جداکننده نئونی */
+
+.neon-divider{
+height:1px;
+width:75%;
+max-width:650px;
+margin:25px auto;
+background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),var(--gold),transparent);
+box-shadow:0 0 12px rgba(0,217,255,.3);
+position:relative;
+}
+
+.neon-divider:after{
+content:"";
+position:absolute;
+left:50%;
+top:-2px;
+width:5px;
+height:5px;
+border-radius:50%;
+background:var(--cyan);
+box-shadow:0 0 12px var(--cyan);
+}
+
 .container{
 width:90%;
 max-width:1100px;
@@ -326,11 +387,25 @@ margin:auto;
 padding:55px 0;
 }
 
+/* تیترهای دیجیتالی */
+
 .section-title{
 text-align:center;
 color:var(--light);
 font-size:26px;
 margin-bottom:8px;
+text-shadow:0 0 18px rgba(214,179,106,.15);
+position:relative;
+}
+
+.section-title:after{
+content:"";
+display:block;
+width:65px;
+height:2px;
+margin:9px auto 0;
+background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+box-shadow:0 0 10px var(--cyan);
 }
 
 .section-subtitle{
@@ -340,12 +415,26 @@ font-size:13px;
 margin-bottom:35px;
 }
 
-/* کارت پلن های عادی */
+/* انیمیشن نمایان شدن بخش ها */
+
+.reveal{
+opacity:0;
+transform:translateY(25px);
+transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+/* کارت های معمولی */
 
 .cards{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
 gap:22px;
+perspective:1000px;
 }
 
 .card{
@@ -355,8 +444,10 @@ border:1px solid var(--border);
 border-radius:15px;
 padding:30px 22px;
 text-align:center;
-transition:.3s;
+transition:transform .2s ease,border-color .3s,box-shadow .3s;
 overflow:hidden;
+transform-style:preserve-3d;
+will-change:transform;
 }
 
 .card:before{
@@ -369,10 +460,21 @@ height:2px;
 background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
 
+.card:after{
+content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+opacity:0;
+background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(0,217,255,.2),transparent 45%);
+transition:opacity .3s;
+}
+
+.card:hover:after{opacity:1}
+
 .card:hover{
-transform:translateY(-6px);
 border-color:var(--gold);
-box-shadow:0 10px 30px rgba(0,0,0,.25);
+box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 20px rgba(0,217,255,.08);
 }
 
 .card-icon{
@@ -381,10 +483,7 @@ color:var(--gold);
 margin-bottom:10px;
 }
 
-.card h3{
-color:var(--light);
-font-size:19px;
-}
+.card h3{color:var(--light);font-size:19px}
 
 .card p{
 color:var(--muted);
@@ -399,14 +498,11 @@ font-weight:bold;
 margin:17px 0;
 }
 
-.price small{
-font-size:12px;
-color:var(--muted);
-}
+.price small{font-size:12px;color:var(--muted)}
 
-/* بخش اختصاصی TITAN */
+/* بخش پلن فراسرعت */
 
-.titan-section{
+.speed-section{
 margin-top:65px;
 padding:32px 22px;
 position:relative;
@@ -416,37 +512,28 @@ border-radius:22px;
 background:
 radial-gradient(ellipse at 50% 0%,rgba(0,217,255,.13),transparent 55%),
 linear-gradient(145deg,#101d32,#080d19 80%);
-box-shadow:
-0 0 35px rgba(0,180,255,.07),
-inset 0 0 30px rgba(0,217,255,.025);
+box-shadow:0 0 35px rgba(0,180,255,.07),inset 0 0 30px rgba(0,217,255,.025);
 }
 
-.titan-section:before{
+.speed-section:before{
 content:"";
 position:absolute;
 top:0;
 left:10%;
 right:10%;
 height:2px;
-background:linear-gradient(
-90deg,
-transparent,
-var(--cyan),
-var(--purple),
-var(--cyan),
-transparent
-);
+background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),var(--cyan),transparent);
 box-shadow:0 0 15px var(--cyan);
 }
 
-.titan-header{
+.speed-header{
 text-align:center;
-margin-bottom:30px;
+margin-bottom:25px;
 position:relative;
 z-index:1;
 }
 
-.titan-badge{
+.speed-badge{
 display:inline-block;
 padding:4px 16px;
 border:1px solid rgba(0,217,255,.5);
@@ -458,113 +545,177 @@ background:rgba(0,217,255,.07);
 box-shadow:0 0 15px rgba(0,217,255,.1);
 }
 
-.titan-title{
+.speed-title{
 font-size:clamp(30px,5vw,43px);
-letter-spacing:4px;
 color:#eafaff;
 margin-top:10px;
 text-shadow:0 0 18px rgba(0,217,255,.35);
 }
 
-.titan-subtitle{
+.speed-subtitle{
 color:#9ac8dc;
 font-size:13px;
 margin-top:5px;
 }
 
-.titan-divider{
+.speed-divider{
 width:90px;
 height:2px;
 margin:15px auto;
 background:linear-gradient(90deg,transparent,var(--cyan),transparent);
 }
 
-.titan-cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:18px;
+/* پوشه پلن */
+
+.plan-folder{
+max-width:700px;
+margin:auto;
 position:relative;
 z-index:1;
-}
-
-.titan-card{
-position:relative;
-text-align:center;
-padding:27px 18px;
-border:1px solid rgba(0,217,255,.25);
-border-radius:16px;
-background:
-linear-gradient(145deg,rgba(15,35,57,.98),rgba(8,14,26,.99));
-transition:.3s;
+border:1px solid rgba(0,217,255,.35);
+border-radius:17px;
+background:rgba(5,15,28,.72);
 overflow:hidden;
+box-shadow:0 10px 35px rgba(0,0,0,.25),0 0 20px rgba(0,217,255,.05);
 }
 
-.titan-card:before{
-content:"";
+.folder-tab{
 position:absolute;
-top:0;
-left:15%;
-right:15%;
-height:2px;
-background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+top:-1px;
+right:20px;
+width:110px;
+height:5px;
+border-radius:0 0 8px 8px;
+background:var(--cyan);
+box-shadow:0 0 12px var(--cyan);
 }
 
-.titan-card:hover{
-transform:translateY(-7px);
-border-color:var(--cyan);
-box-shadow:
-0 12px 30px rgba(0,0,0,.35),
-0 0 22px rgba(0,217,255,.12);
+.folder-toggle{
+width:100%;
+border:0;
+background:linear-gradient(110deg,rgba(0,217,255,.12),rgba(22,31,49,.8));
+padding:20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+cursor:pointer;
+text-align:right;
 }
 
-.titan-icon{
-font-size:35px;
+.folder-info{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.folder-icon{
+width:49px;
+height:49px;
+border-radius:13px;
+display:grid;
+place-items:center;
+font-size:27px;
 color:var(--cyan);
-text-shadow:0 0 18px rgba(0,217,255,.5);
-margin-bottom:8px;
+background:rgba(0,217,255,.09);
+border:1px solid rgba(0,217,255,.35);
+box-shadow:0 0 15px rgba(0,217,255,.1);
 }
 
-.titan-card h3{
-font-size:21px;
-color:#e5faff;
-letter-spacing:1px;
+.folder-text strong{
+display:block;
+color:#eafaff;
+font-size:17px;
 }
 
-.titan-card p{
-font-size:12px;
+.folder-text small{
 color:#91b6cb;
-margin:8px 0;
+font-size:11px;
 }
 
-.titan-price{
-font-size:23px;
+.folder-arrow{
+color:var(--cyan);
+font-size:21px;
+transition:.3s;
+}
+
+.folder-toggle[aria-expanded="true"] .folder-arrow{
+transform:rotate(180deg);
+}
+
+.folder-content{
+display:grid;
+grid-template-rows:1fr;
+transition:grid-template-rows .4s ease;
+}
+
+.folder-content.closed{
+grid-template-rows:0fr;
+}
+
+.folder-inner{overflow:hidden}
+
+.speed-options{
+padding:10px 17px 18px;
+}
+
+.speed-option{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:17px 13px;
+margin-top:10px;
+border:1px solid rgba(0,217,255,.16);
+border-radius:12px;
+background:linear-gradient(120deg,rgba(15,35,57,.95),rgba(8,14,26,.99));
+transition:.3s;
+}
+
+.speed-option:hover{
+border-color:var(--cyan);
+transform:translateX(-4px);
+box-shadow:0 0 18px rgba(0,217,255,.09);
+}
+
+.speed-option h3{
+color:#e5faff;
+font-size:16px;
+}
+
+.speed-option p{
+font-size:11px;
+color:#91b6cb;
+}
+
+.speed-price{
+font-size:20px;
 font-weight:bold;
 color:var(--cyan);
-margin:17px 0;
-text-shadow:0 0 12px rgba(0,217,255,.25);
+white-space:nowrap;
+text-shadow:0 0 12px rgba(0,217,255,.2);
 }
 
-.titan-price small{
-font-size:12px;
+.speed-price small{
+font-size:10px;
 color:#91b6cb;
 }
 
-.titan-card .btn{
-width:100%;
+.speed-option .btn{
+padding:8px 14px;
+font-size:12px;
 background:linear-gradient(135deg,#00d9ff,#167bff);
 color:#06111e;
-box-shadow:0 0 15px rgba(0,217,255,.13);
+white-space:nowrap;
 }
 
-.titan-card .btn:hover{
-box-shadow:0 0 25px rgba(0,217,255,.35);
-}
-
-.titan-note{
+.speed-note{
 text-align:center;
 color:#9abbd0;
 font-size:12px;
-margin-top:23px;
+margin-top:20px;
+position:relative;
+z-index:1;
 }
 
 /* امکانات */
@@ -588,12 +739,10 @@ transition:.3s;
 .feature:hover{
 border-color:rgba(0,217,255,.4);
 box-shadow:0 0 20px rgba(0,217,255,.06);
+transform:translateY(-4px);
 }
 
-.feature .symbol{
-font-size:30px;
-color:var(--gold);
-}
+.feature .symbol{font-size:30px;color:var(--gold)}
 
 .feature strong{
 display:block;
@@ -601,10 +750,9 @@ color:var(--light);
 margin:5px 0;
 }
 
-.feature p{
-font-size:12px;
-color:var(--muted);
-}
+.feature p{font-size:12px;color:var(--muted)}
+
+/* اطلاعات */
 
 .info{
 margin-top:35px;
@@ -613,6 +761,18 @@ text-align:center;
 background:rgba(17,24,40,.91);
 border:1px solid var(--border);
 border-radius:15px;
+position:relative;
+overflow:hidden;
+}
+
+.info:before{
+content:"";
+position:absolute;
+top:0;
+left:15%;
+right:15%;
+height:1px;
+background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);
 }
 
 .info h2{
@@ -620,10 +780,7 @@ color:var(--light);
 margin-bottom:12px;
 }
 
-.info p{
-color:var(--muted);
-font-size:14px;
-}
+.info p{color:var(--muted);font-size:14px}
 
 .info ul{
 text-align:right;
@@ -648,6 +805,13 @@ padding:20px;
 background:#0b1120;
 border:1px solid var(--border);
 border-radius:12px;
+transition:.3s;
+}
+
+.tutorial-step:hover{
+border-color:var(--cyan);
+box-shadow:0 0 16px rgba(0,217,255,.07);
+transform:translateY(-3px);
 }
 
 .tutorial-step strong{
@@ -656,10 +820,7 @@ display:block;
 margin-bottom:8px;
 }
 
-.tutorial-step p{
-font-size:13px;
-color:var(--muted);
-}
+.tutorial-step p{font-size:13px;color:var(--muted)}
 
 .warning{
 background:rgba(214,179,106,.08);
@@ -731,6 +892,18 @@ padding:35px 15px;
 color:#9297a4;
 font-size:12px;
 background:#080b15;
+position:relative;
+}
+
+footer:before{
+content:"";
+position:absolute;
+top:-1px;
+left:15%;
+right:15%;
+height:1px;
+background:linear-gradient(90deg,transparent,var(--cyan),var(--gold),transparent);
+box-shadow:0 0 10px rgba(0,217,255,.35);
 }
 
 footer strong{
@@ -795,10 +968,7 @@ font-size:12px;
 margin-bottom:20px;
 }
 
-.guide-text{
-color:#e0d9ce;
-font-size:13px;
-}
+.guide-text{color:#e0d9ce;font-size:13px}
 
 .guide-text h3{
 color:var(--light);
@@ -827,10 +997,7 @@ padding:24px;
 box-shadow:0 15px 60px #000;
 }
 
-.invoice h2{
-text-align:center;
-color:var(--light);
-}
+.invoice h2{text-align:center;color:var(--light)}
 
 .invoice .subtitle{
 text-align:center;
@@ -941,7 +1108,7 @@ margin:15px auto 0;
 cursor:pointer;
 }
 
-/* نمایشگرهای کوچک */
+/* موبایل */
 
 @media(max-width:700px){
 
@@ -976,18 +1143,26 @@ padding:40px 0;
 
 .dialog,.invoice{padding:19px}
 
-.titan-section{
-padding:25px 15px;
+.speed-section{
+padding:25px 13px;
 margin-top:45px;
 }
 
-.titan-cards{
-grid-template-columns:1fr;
+.folder-toggle{padding:16px 12px}
+
+.folder-text strong{font-size:15px}
+
+.speed-option{
+flex-wrap:wrap;
+padding:14px 10px;
 }
 
-.titan-card{
-padding:25px 18px;
+.speed-option .btn{
+width:100%;
+margin-top:5px;
 }
+
+.speed-price{font-size:18px}
 
 }
 
@@ -1000,11 +1175,35 @@ font-size:11px;
 letter-spacing:2px;
 }
 
+.logo{font-size:23px}
+
+.speed-title{font-size:30px}
+
+}
+
+/* کاهش انیمیشن برای دستگاه های ضعیف یا تنظیمات دسترسی */
+
+@media(prefers-reduced-motion:reduce){
+
+*,*:before,*:after{
+scroll-behavior:auto!important;
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+transition-duration:.01ms!important;
+}
+
+.reveal{
+opacity:1;
+transform:none;
+}
+
 }
 </style>
 </head>
 
 <body>
+
+<div id="particles" aria-hidden="true"></div>
 
 <!-- لوگوی ورودی -->
 
@@ -1012,7 +1211,7 @@ letter-spacing:2px;
 <img src="images/srs-logo.png" alt="SRS Logo">
 </div>
 
-<header>
+<header id="mainHeader">
 
 <div class="logo">
 <div class="logo-symbol"><span>𐎠</span></div>
@@ -1022,7 +1221,7 @@ SRS
 <nav>
 <a href="#home">خانه</a>
 <a href="#plans">محصولات</a>
-<a href="#titan">TITAN</a>
+<a href="#speed">فراسرعت</a>
 <a href="#services">خدمات</a>
 <a href="#tutorial">آموزش اتصال</a>
 <a href="#about">درباره ما</a>
@@ -1055,7 +1254,7 @@ SRS
 
 <!-- محصولات معمولی -->
 
-<section id="plans">
+<section id="plans" class="reveal">
 
 <h2 class="section-title">محصولات و پلن‌های اشتراک</h2>
 
@@ -1065,7 +1264,7 @@ SRS
 
 <div class="cards">
 
-<div class="card">
+<div class="card tilt-card">
 <div class="card-icon">◇</div>
 <h3>پلن 5 گیگابایت</h3>
 <p>اشتراک با حجم 5 گیگابایت</p>
@@ -1073,7 +1272,7 @@ SRS
 <button class="btn" onclick="showGuide(5,50000,'پلن 5 گیگابایت')">خرید این پلن</button>
 </div>
 
-<div class="card">
+<div class="card tilt-card">
 <div class="card-icon">✧</div>
 <h3>پلن 10 گیگابایت</h3>
 <p>اشتراک با حجم 10 گیگابایت</p>
@@ -1081,7 +1280,7 @@ SRS
 <button class="btn" onclick="showGuide(10,100000,'پلن 10 گیگابایت')">خرید این پلن</button>
 </div>
 
-<div class="card">
+<div class="card tilt-card">
 <div class="card-icon">♛</div>
 <h3>پلن 20 گیگابایت</h3>
 <p>اشتراک با حجم 20 گیگابایت</p>
@@ -1090,98 +1289,135 @@ SRS
 </div>
 
 </div>
+
 </section>
 
-<!-- بخش مستقل TITAN -->
+<div class="neon-divider"></div>
 
-<section class="titan-section" id="titan">
+<!-- پلن جدید فراسرعت -->
 
-<div class="titan-header">
+<section class="speed-section reveal" id="speed">
 
-<div class="titan-badge">EXCLUSIVE HIGH PERFORMANCE SERIES</div>
+<div class="speed-header">
 
-<h2 class="titan-title">SRS TITAN</h2>
+<div class="speed-badge">EXCLUSIVE HIGH PERFORMANCE SERIES</div>
 
-<div class="titan-divider"></div>
+<h2 class="speed-title">SRS فراسرعت</h2>
 
-<p class="titan-subtitle">
+<div class="speed-divider"></div>
+
+<p class="speed-subtitle">
 نسل ویژه اشتراک‌های SRS | تجربه‌ای متفاوت
 </p>
 
 </div>
 
-<div class="titan-cards">
+<div class="plan-folder">
 
-<div class="titan-card">
+<div class="folder-tab"></div>
 
-<div class="titan-icon">✦</div>
+<button class="folder-toggle"
+id="folderToggle"
+type="button"
+aria-expanded="true"
+aria-controls="folderContent"
+onclick="toggleFolder()">
 
-<h3>TITAN 10GB</h3>
+<div class="folder-info">
 
-<p>اشتراک اختصاصی ویژه با حجم 10 گیگابایت</p>
+<div class="folder-icon">▣</div>
 
-<div class="titan-price">
+<div class="folder-text">
+<strong>پوشه پلن‌های فراسرعت</strong>
+<small>مشاهده حجم‌ها و قیمت‌های اشتراک</small>
+</div>
+
+</div>
+
+<span class="folder-arrow" id="folderArrow">⌄</span>
+
+</button>
+
+<div class="folder-content" id="folderContent">
+
+<div class="folder-inner">
+
+<div class="speed-options">
+
+<div class="speed-option tilt-card">
+
+<div>
+<h3>فراسرعت 10 گیگابایت</h3>
+<p>اشتراک ویژه با حجم 10 گیگابایت</p>
+</div>
+
+<div class="speed-price">
 150,000 <small>تومان</small>
 </div>
 
 <button class="btn"
-onclick="showGuide(10,150000,'SRS TITAN 10GB')">
-خرید TITAN 10
+onclick="showGuide(10,150000,'SRS فراسرعت 10GB')">
+خرید اشتراک
 </button>
 
 </div>
 
-<div class="titan-card">
+<div class="speed-option tilt-card">
 
-<div class="titan-icon">◈</div>
+<div>
+<h3>فراسرعت 20 گیگابایت</h3>
+<p>اشتراک ویژه با حجم 20 گیگابایت</p>
+</div>
 
-<h3>TITAN 20GB</h3>
-
-<p>اشتراک اختصاصی ویژه با حجم 20 گیگابایت</p>
-
-<div class="titan-price">
+<div class="speed-price">
 300,000 <small>تومان</small>
 </div>
 
 <button class="btn"
-onclick="showGuide(20,300000,'SRS TITAN 20GB')">
-خرید TITAN 20
+onclick="showGuide(20,300000,'SRS فراسرعت 20GB')">
+خرید اشتراک
 </button>
 
 </div>
 
-<div class="titan-card">
+<div class="speed-option tilt-card">
 
-<div class="titan-icon">♛</div>
+<div>
+<h3>فراسرعت 30 گیگابایت</h3>
+<p>اشتراک ویژه با حجم 30 گیگابایت</p>
+</div>
 
-<h3>TITAN 30GB</h3>
-
-<p>اشتراک اختصاصی ویژه با حجم 30 گیگابایت</p>
-
-<div class="titan-price">
+<div class="speed-price">
 450,000 <small>تومان</small>
 </div>
 
 <button class="btn"
-onclick="showGuide(30,450000,'SRS TITAN 30GB')">
-خرید TITAN 30
+onclick="showGuide(30,450000,'SRS فراسرعت 30GB')">
+خرید اشتراک
 </button>
 
 </div>
 
 </div>
 
-<p class="titan-note">
-SRS TITAN • EXCLUSIVE • PREMIUM
+</div>
+</div>
+
+</div>
+
+<p class="speed-note">
+SRS FAST • PREMIUM • EXCLUSIVE
 <br>
 هر 10 گیگابایت: 150,000 تومان
 </p>
 
 </section>
 
+<div class="neon-divider"></div>
+
 <!-- امکانات -->
 
-<section class="features" id="services">
+<section class="features reveal" id="services">
 
 <div class="feature">
 <div class="symbol">✦</div>
@@ -1211,9 +1447,9 @@ SRS TITAN • EXCLUSIVE • PREMIUM
 
 <!-- نحوه سفارش -->
 
-<section class="info" id="order">
+<section class="info reveal" id="order">
 
-<h2>نحوه ثبت سفارش</h2>
+<h2 class="section-title">نحوه ثبت سفارش</h2>
 
 <p>
 ابتدا پلن موردنظر را انتخاب کنید. پس از مطالعه راهنمای خرید،
@@ -1232,9 +1468,9 @@ SRS TITAN • EXCLUSIVE • PREMIUM
 
 <!-- آموزش اتصال -->
 
-<section class="info" id="tutorial">
+<section class="info reveal" id="tutorial">
 
-<h2>آموزش اتصال به سرویس SRS</h2>
+<h2 class="section-title">آموزش اتصال به سرویس SRS</h2>
 
 <p>
 برای استفاده از سرویس، می‌توانید از برنامه Hiddify یا Happ استفاده کنید.
@@ -1326,9 +1562,9 @@ class="btn">
 
 <!-- درباره ما -->
 
-<section class="info" id="about">
+<section class="info reveal" id="about">
 
-<h2>درباره فروشگاه SRS</h2>
+<h2 class="section-title">درباره فروشگاه SRS</h2>
 
 <p>
 SRS با هدف ارائه تجربه‌ای ساده و منظم در انتخاب و خرید اشتراک فعالیت می‌کند.
@@ -1339,9 +1575,9 @@ SRS با هدف ارائه تجربه‌ای ساده و منظم در انتخ�
 
 <!-- پشتیبانی -->
 
-<section class="info" id="support">
+<section class="info reveal" id="support">
 
-<h2>پشتیبانی SRS</h2>
+<h2 class="section-title">پشتیبانی SRS</h2>
 
 <p>
 برای پیگیری سفارش، ارسال رسید پرداخت و دریافت راهنمایی با پشتیبانی ارتباط بگیرید.
@@ -1367,7 +1603,7 @@ target="_blank" rel="noopener" class="btn" style="margin-top:18px">
 <div class="footer-links">
 <a href="#home">خانه</a>
 <a href="#plans">محصولات</a>
-<a href="#titan">TITAN</a>
+<a href="#speed">فراسرعت</a>
 <a href="#tutorial">آموزش اتصال</a>
 <a href="#support">پشتیبانی</a>
 </div>
@@ -1589,6 +1825,21 @@ throw new Error("Copy failed");
 return true;
 }
 
+/* پوشه پلن ها */
+
+function toggleFolder(){
+
+const content=document.getElementById("folderContent");
+const toggle=document.getElementById("folderToggle");
+
+const isOpen=toggle.getAttribute("aria-expanded")==="true";
+
+toggle.setAttribute("aria-expanded",String(!isOpen));
+
+content.classList.toggle("closed",isOpen);
+
+}
+
 /* راهنمای خرید */
 
 function showGuide(volume,price,planName){
@@ -1806,6 +2057,127 @@ if(e.target===this)closeGuide();
 
 }
 );
+
+/* ذرات نورانی */
+
+(function(){
+
+const container=document.getElementById("particles");
+
+if(!container)return;
+
+const count=window.innerWidth<700?18:35;
+
+for(let i=0;i<count;i++){
+
+const particle=document.createElement("span");
+
+particle.className="particle";
+
+if(i%3===0)particle.classList.add("gold");
+
+particle.style.left=Math.random()*100+"%";
+particle.style.top=(35+Math.random()*75)+"%";
+particle.style.animationDuration=(9+Math.random()*13)+"s";
+particle.style.animationDelay=(-Math.random()*18)+"s";
+particle.style.opacity=(.2+Math.random()*.5);
+
+container.appendChild(particle);
+
+}
+
+})();
+
+/* تغییر هدر هنگام اسکرول */
+
+(function(){
+
+const header=document.getElementById("mainHeader");
+
+function updateHeader(){
+
+header.classList.toggle("scrolled",window.scrollY>35);
+
+}
+
+window.addEventListener("scroll",updateHeader,{passive:true});
+
+updateHeader();
+
+})();
+
+/* افکت سه بعدی کارت ها */
+
+(function(){
+
+const cards=document.querySelectorAll(".tilt-card");
+
+if(window.matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches)return;
+
+cards.forEach(card=>{
+
+card.addEventListener("pointermove",function(e){
+
+const rect=card.getBoundingClientRect();
+
+const x=e.clientX-rect.left;
+const y=e.clientY-rect.top;
+
+const centerX=rect.width/2;
+const centerY=rect.height/2;
+
+const rotateY=(x-centerX)/centerX*5;
+const rotateX=(centerY-y)/centerY*5;
+
+card.style.transform=
+"perspective(900px) rotateX("+rotateX+"deg) rotateY("+rotateY+"deg) translateY(-3px)";
+
+card.style.setProperty("--mx",(x/rect.width*100)+"%");
+card.style.setProperty("--my",(y/rect.height*100)+"%");
+
+});
+
+card.addEventListener("pointerleave",function(){
+
+card.style.transform="";
+
+});
+
+});
+
+})();
+
+/* ظاهر شدن بخش ها هنگام اسکرول */
+
+(function(){
+
+const items=document.querySelectorAll(".reveal");
+
+if(!("IntersectionObserver" in window)){
+
+items.forEach(item=>item.classList.add("visible"));
+return;
+
+}
+
+const observer=new IntersectionObserver((entries,obs)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("visible");
+obs.unobserve(entry.target);
+
+}
+
+});
+
+},{threshold:.12});
+
+items.forEach(item=>observer.observe(item));
+
+})();
 
 /* اجرای انیمیشن ورود لوگو */
 
