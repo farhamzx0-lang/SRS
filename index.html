@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -33,8 +32,8 @@ html{
 body{
   font-family:Tahoma,"Segoe UI",sans-serif;
   background:
-    radial-gradient(ellipse at 15% 10%,rgba(35,91,137,.13),transparent 35%),
-    radial-gradient(ellipse at 90% 40%,rgba(190,145,67,.08),transparent 30%),
+    linear-gradient(rgba(8,11,21,.87),rgba(8,11,21,.94)),
+    url("images/srs-bg.png") center center / cover fixed no-repeat,
     var(--bg);
   color:var(--text);
   line-height:1.9;
@@ -44,6 +43,7 @@ body{
 button,a{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
+
 button:focus-visible,a:focus-visible{
   outline:2px solid var(--cyan);
   outline-offset:4px;
@@ -72,13 +72,69 @@ section{padding:85px 0}
 .gold{color:var(--gold)}
 .muted{color:var(--muted)}
 
+/* لوگوی ورودی */
+
+.intro-screen{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:20px;
+  background:
+    radial-gradient(circle at center,rgba(35,91,137,.22),transparent 45%),
+    #080b15;
+  transition:opacity .8s ease,visibility .8s ease;
+}
+
+.intro-screen.hide{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.intro-logo{
+  width:min(230px,55vw);
+  max-height:230px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 25px rgba(86,217,232,.25));
+  animation:logoEntrance 1.4s ease both;
+}
+
+.intro-caption{
+  color:var(--gold2);
+  font-size:12px;
+  letter-spacing:4px;
+  opacity:0;
+  animation:captionEntrance 1s ease .7s forwards;
+}
+
+@keyframes logoEntrance{
+  0%{
+    opacity:0;
+    transform:scale(.75);
+    filter:blur(8px);
+  }
+  100%{
+    opacity:1;
+    transform:scale(1);
+    filter:blur(0) drop-shadow(0 0 25px rgba(86,217,232,.25));
+  }
+}
+
+@keyframes captionEntrance{
+  to{opacity:.85}
+}
+
 /* ذرات پس‌زمینه */
 
 .particles{
   position:fixed;
   inset:0;
   pointer-events:none;
-  z-index:-1;
+  z-index:0;
   overflow:hidden;
 }
 
@@ -100,6 +156,13 @@ section{padding:85px 0}
 @keyframes float{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(18px,-45px,0)}
+}
+
+/* محتوای سایت بالاتر از ذرات */
+
+header,main,footer{
+  position:relative;
+  z-index:1;
 }
 
 /* هدر */
@@ -219,6 +282,8 @@ nav a:hover{color:var(--gold)}
   position:relative;
   overflow:hidden;
   padding:90px 0;
+  background:
+    linear-gradient(rgba(8,11,21,.35),rgba(8,11,21,.45));
 }
 
 .hero:before{
@@ -415,6 +480,8 @@ nav a:hover{color:var(--gold)}
   padding:0 17px 18px;
 }
 
+.folder-content[hidden]{display:none}
+
 .fast-card{
   padding:20px 13px;
   text-align:center;
@@ -598,7 +665,7 @@ nav a:hover{color:var(--gold)}
 footer{
   border-top:1px solid var(--border);
   padding:30px 0;
-  background:rgba(5,8,15,.55);
+  background:rgba(5,8,15,.75);
 }
 
 .footer-content{
@@ -619,6 +686,7 @@ footer{
 }
 
 .footer-links a{font-size:11px;color:var(--muted)}
+
 .copyright{
   text-align:center;
   border-top:1px solid var(--border);
@@ -836,6 +904,14 @@ footer{
 }
 
 @media(max-width:650px){
+  body{
+    background:
+      linear-gradient(rgba(8,11,21,.91),rgba(8,11,21,.96)),
+      url("images/srs-bg.png") center center / cover no-repeat,
+      var(--bg);
+    background-attachment:scroll;
+  }
+
   section{padding:65px 0}
 
   .navbar{min-height:67px}
@@ -858,6 +934,7 @@ footer{
   }
 
   nav.active{display:flex}
+
   nav a{
     font-size:12px;
     padding:10px;
@@ -904,6 +981,18 @@ footer{
 
 <body>
 
+<!-- لوگوی ورودی -->
+
+<div class="intro-screen" id="introScreen">
+  <img
+    src="images/srs-logo.png"
+    class="intro-logo"
+    alt="SRS Logo"
+    onerror="this.style.display='none'"
+  >
+  <div class="intro-caption">SMART • RELIABLE • SECURE</div>
+</div>
+
 <div class="particles" id="particles"></div>
 
 <header id="mainHeader">
@@ -931,8 +1020,6 @@ footer{
 
 <main>
 
-<!-- هیرو -->
-
 <section class="hero" id="home">
   <div class="container hero-content">
 
@@ -949,8 +1036,6 @@ footer{
 
   </div>
 </section>
-
-<!-- محصولات -->
 
 <section id="products">
   <div class="container">
@@ -997,8 +1082,6 @@ footer{
   </div>
 </section>
 
-<!-- فراسرعت -->
-
 <section class="fast-section" id="fast">
   <div class="container">
 
@@ -1010,7 +1093,7 @@ footer{
 
     <div class="folder" id="fastFolder">
 
-      <button class="folder-toggle" onclick="toggleFolder()">
+      <button class="folder-toggle" id="folderToggle" aria-expanded="false">
         <span class="folder-title">
           <span class="folder-icon">▣</span>
           <span>
@@ -1065,8 +1148,6 @@ footer{
   </div>
 </section>
 
-<!-- ویژگی‌ها -->
-
 <section id="features">
   <div class="container">
 
@@ -1102,8 +1183,6 @@ footer{
     </div>
   </div>
 </section>
-
-<!-- نحوه سفارش -->
 
 <section id="services">
   <div class="container">
@@ -1147,8 +1226,6 @@ footer{
     </div>
   </div>
 </section>
-
-<!-- آموزش اتصال -->
 
 <section id="tutorial">
   <div class="container">
@@ -1251,8 +1328,6 @@ footer{
   </div>
 </section>
 
-<!-- درباره ما -->
-
 <section id="about">
   <div class="container">
 
@@ -1265,8 +1340,6 @@ footer{
 
   </div>
 </section>
-
-<!-- پشتیبانی -->
 
 <section id="support">
   <div class="container">
@@ -1289,8 +1362,6 @@ footer{
 </section>
 
 </main>
-
-<!-- فوتر -->
 
 <footer>
   <div class="container">
@@ -1512,6 +1583,23 @@ const invoiceModal = document.getElementById("invoiceModal");
 const menuBtn = document.getElementById("menuBtn");
 const mainNav = document.getElementById("mainNav");
 
+/* لوگوی ورودی */
+
+(function initIntro(){
+  const intro = document.getElementById("introScreen");
+
+  window.addEventListener("load",()=>{
+    setTimeout(()=>{
+      intro.classList.add("hide");
+    },2200);
+  });
+
+  /* جلوگیری از باقی ماندن صفحه ورودی در صورت تأخیر بارگذاری */
+  setTimeout(()=>{
+    intro.classList.add("hide");
+  },5000);
+})();
+
 /* منوی موبایل */
 
 menuBtn.addEventListener("click",()=>{
@@ -1528,8 +1616,11 @@ mainNav.querySelectorAll("a").forEach(link=>{
 
 (function createParticles(){
   const container = document.getElementById("particles");
-  const count = window.matchMedia("(max-width:650px)").matches ? 12 : 22;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  if(reducedMotion) return;
+
+  const count = window.matchMedia("(max-width:650px)").matches ? 10 : 18;
   const fragment = document.createDocumentFragment();
 
   for(let i=0;i<count;i++){
@@ -1549,13 +1640,15 @@ mainNav.querySelectorAll("a").forEach(link=>{
 function toggleFolder(){
   const folder = document.getElementById("fastFolder");
   const content = document.getElementById("fastContent");
+  const button = document.getElementById("folderToggle");
 
   const isOpen = folder.classList.toggle("open");
 
   content.hidden = !isOpen;
+  button.setAttribute("aria-expanded",String(isOpen));
 }
 
-/* نمایش پیام */
+/* پیام */
 
 let toastTimer;
 
@@ -1591,6 +1684,19 @@ function formatPrice(number){
   return Number(number).toLocaleString("en-US");
 }
 
+/* مدیریت اسکرول پنجره‌ها */
+
+function lockScroll(){
+  document.body.style.overflow = "hidden";
+}
+
+function unlockScroll(){
+  if(!guideModal.classList.contains("show") &&
+     !invoiceModal.classList.contains("show")){
+    document.body.style.overflow = "";
+  }
+}
+
 /* شروع خرید */
 
 function buyPlan(name,volume,price){
@@ -1605,8 +1711,7 @@ function buyPlan(name,volume,price){
     copied:false
   };
 
-  document.body.style.overflow = "hidden";
-
+  lockScroll();
   guideModal.classList.add("show");
 }
 
@@ -1614,7 +1719,7 @@ function buyPlan(name,volume,price){
 
 function closeGuide(){
   guideModal.classList.remove("show");
-  document.body.style.overflow = "";
+  unlockScroll();
 }
 
 /* تأیید مطالعه راهنما و نمایش فاکتور */
@@ -1626,6 +1731,7 @@ function acceptGuide(){
   fillInvoice();
 
   invoiceModal.classList.add("show");
+  lockScroll();
 }
 
 /* پر کردن فاکتور */
@@ -1647,6 +1753,9 @@ function fillInvoice(){
   document.getElementById("payBtn").textContent = "1 ـ پرداخت کردم";
 
   document.getElementById("copyInvoiceBtn").disabled = true;
+  document.getElementById("copyInvoiceBtn").textContent =
+    "2 ـ کپی متن کامل فاکتور";
+
   document.getElementById("rubikaBtn").disabled = true;
 
   document.getElementById("invoiceHint").textContent =
@@ -1792,7 +1901,7 @@ function openRubika(){
 function closeInvoice(){
 
   invoiceModal.classList.remove("show");
-  document.body.style.overflow = "";
+  unlockScroll();
 
 }
 
@@ -1805,7 +1914,7 @@ function closeInvoice(){
     if(event.target === modal){
 
       modal.classList.remove("show");
-      document.body.style.overflow = "";
+      unlockScroll();
 
     }
 
